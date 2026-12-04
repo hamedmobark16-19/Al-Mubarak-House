@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<style id="cloud-hide">body{visibility:hidden}</style>
+<script>
+/* حارس التحميل: يمنع الصفحة البيضاء ويعرض سبب المشكلة */
+(function(){
+  var shown=false;
+  function fail(reason){
+    if(shown||window.__cloudOk)return; shown=true;
+    var h=document.getElementById('cloud-hide'); if(h)h.remove();
+    function draw(){
+      var d=document.createElement('div');
+      d.dir='rtl';
+      d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#0b1220;color:#fff;display:flex;align-items:center;justify-content:center;padding:20px;font-family:Cairo,system-ui,sans-serif;line-height:1.9';
+      d.innerHTML='<div style="max-width:520px;background:#fff;color:#0b1220;border-radius:16px;padding:28px"><h2 style="margin:0 0 10px;font-size:20px">⚠️ تعذّر تشغيل نظام الدخول</h2><p style="margin:0 0 12px;color:#b83434;font-weight:700">'+reason+'</p><ul style="margin:0 0 16px;padding-right:20px;font-size:14px"><li>افتح الموقع من رابط GitHub Pages (https) وليس بالضغط المزدوج على الملف.</li><li>تأكد أنك لصقت إعدادات <b>firebaseConfig</b> الصحيحة داخل <b>index.html</b>.</li><li>تأكد من اتصال الإنترنت وأن موقع gstatic.com غير محجوب.</li><li>للتجربة محلياً: <code dir="ltr">python -m http.server</code> داخل مجلد public ثم افتح localhost:8000</li></ul><button onclick="location.reload()" style="padding:10px 22px;border:0;border-radius:9px;background:#0e8a8c;color:#fff;font-weight:700;font-family:inherit;cursor:pointer">إعادة المحاولة</button></div>';
+      document.body.appendChild(d);
+    }
+    if(document.body)draw(); else document.addEventListener('DOMContentLoaded',draw);
+  }
+  if(location.protocol==='file:'){ fail('الصفحة مفتوحة من ملف محلي (file://) والمتصفح يمنع تشغيل الوحدات بهذه الطريقة.'); return; }
+  window.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&t.type==='module')fail('فشل تحميل مكتبات Firebase.');},true);
+  setTimeout(function(){fail('انتهت مهلة التحميل (8 ثوانٍ) دون استجابة من نظام الدخول.');},8000);
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f172a">
+<title>المبارك هاوس — نظام الفواتير الاحترافي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b1220;--ink-2:#111c2e;--ink-3:#1a2740;
+  --teal:#0e8a8c;--teal-2:#0b6d6f;--teal-soft:rgba(14,138,140,.08);
+  --gold:#c9962b;--gold-2:#e0b04a;--gold-3:#f0c66a;
+  --red:#d64545;--red-2:#b83434;--green:#157347;--green-2:#22c55e;
+  --slate-50:#f8fafc;--slate-100:#f1f5f9;--slate-200:#e2e8f0;--slate-300:#cbd5e1;
+  --slate-400:#94a3b8;--slate-500:#64748b;--slate-600:#475569;--slate-700:#334155;
+  --bg:#eef2f7;--surface:#ffffff;
+  --sh-sm:0 2px 6px rgba(11,18,32,.06),0 1px 2px rgba(11,18,32,.04);
+  --sh-md:0 6px 18px rgba(11,18,32,.08),0 2px 6px rgba(11,18,32,.04);
+  --sh-lg:0 14px 40px rgba(11,18,32,.12),0 4px 12px rgba(11,18,32,.06);
+  --sh-teal:0 8px 24px rgba(14,138,140,.28);
+  --r-xs:6px;--r-sm:9px;--r-md:12px;--r-lg:16px;--r-full:999px;
+  --ease:cubic-bezier(.4,0,.2,1);--ease-out:cubic-bezier(.16,1,.3,1);--dur:.22s;
+  --font:'Cairo',system-ui,sans-serif;
+  --font-num:'Tajawal','Cairo',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font);background:var(--bg);color:var(--ink);
+  padding:20px;min-height:100vh;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 60% at 0% 0%,rgba(14,138,140,.07),transparent 50%),
+    radial-gradient(ellipse 70% 60% at 100% 100%,rgba(201,150,43,.07),transparent 50%);
+}
+.app{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:1fr 360px;gap:22px;align-items:start;position:relative;z-index:1}
+
+/* FLOATING GEAR */
+.gear-btn{
+  position:fixed;top:24px;left:24px;z-index:500;
+  width:52px;height:52px;border-radius:50%;
+  background:linear-gradient(135deg,var(--ink),var(--ink-2));
+  border:2px solid var(--gold);cursor:pointer;
+  display:grid;place-items:center;font-size:22px;color:var(--gold-3);
+  box-shadow:0 8px 24px rgba(11,18,32,.35),0 0 0 4px rgba(201,150,43,.1);
+  transition:all var(--dur) var(--ease);
+}
+.gear-btn:hover{transform:rotate(90deg) scale(1.1);box-shadow:0 12px 32px rgba(11,18,32,.45),0 0 0 6px rgba(201,150,43,.2)}
+.gear-btn.bottom{top:auto;bottom:24px}
+.gear-btn::after{
+  content:"";position:absolute;inset:-4px;border-radius:50%;
+  border:2px dashed rgba(201,150,43,.3);animation:spin 12s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* PASSWORD MODAL */
+.pwd-overlay{
+  position:fixed;inset:0;background:rgba(11,18,32,.75);backdrop-filter:blur(6px);
+  z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;
+}
+.pwd-overlay.on{display:flex;animation:fadeIn .25s var(--ease-out)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.pwd-box{
+  background:var(--surface);border-radius:var(--r-lg);padding:32px 28px;
+  max-width:380px;width:100%;box-shadow:var(--sh-lg);
+  text-align:center;position:relative;overflow:hidden;
+}
+.pwd-box::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:5px;
+  background:linear-gradient(90deg,var(--teal),var(--gold));
+}
+.pwd-box .ico{
+  width:64px;height:64px;margin:0 auto 16px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal),var(--teal-2));
+  display:grid;place-items:center;font-size:28px;
+  box-shadow:0 8px 24px rgba(14,138,140,.35);
+}
+.pwd-box h3{font-size:19px;font-weight:800;margin-bottom:6px;color:var(--ink)}
+.pwd-box p{font-size:13px;color:var(--slate-500);margin-bottom:20px;line-height:1.6}
+.pwd-box input{
+  text-align:center;font-size:20px;letter-spacing:6px;padding:14px;
+  font-family:var(--font-num);font-weight:800;
+}
+.pwd-box .err{color:var(--red);font-size:12.5px;font-weight:700;margin-top:10px;min-height:18px}
+.pwd-box .btn-row{display:flex;gap:10px;margin-top:16px}
+
+/* EDIT BANNER */
+.edit-banner{
+  grid-column:1/-1;display:none;align-items:center;gap:14px;
+  background:linear-gradient(135deg,#fff8e1,#fef3c7);
+  border:2px solid var(--gold);border-radius:var(--r-md);
+  padding:14px 22px;box-shadow:var(--sh-md);
+}
+.edit-banner.on{display:flex}
+.edit-banner .ico{
+  width:42px;height:42px;border-radius:12px;
+  background:linear-gradient(135deg,var(--gold-3),var(--gold));
+  display:grid;place-items:center;font-size:20px;flex-shrink:0;
+}
+.edit-banner .txt{flex:1;line-height:1.5}
+.edit-banner .txt b{display:block;font-size:14px;margin-bottom:2px}
+.edit-banner .txt small{color:var(--slate-600);font-size:12px}
+.edit-banner .txt code{
+  font-family:var(--font-num);background:var(--ink);color:var(--gold-3);
+  padding:2px 10px;border-radius:var(--r-xs);font-weight:900;font-size:13px;
+}
+.edit-banner .acts{display:flex;gap:8px;flex-wrap:wrap}
+
+/* HEADER */
+header{
+  grid-column:1/-1;
+  background:linear-gradient(135deg,var(--ink) 0%,var(--ink-2) 60%,var(--ink-3) 100%);
+  color:#fff;border-radius:var(--r-lg);padding:22px 28px;
+  display:flex;align-items:center;gap:18px;
+  box-shadow:var(--sh-lg);position:relative;overflow:hidden;isolation:isolate;
+}
+header::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:
+    radial-gradient(circle 400px at 10% 50%,rgba(201,150,43,.14),transparent 70%),
+    radial-gradient(circle 300px at 90% 50%,rgba(14,138,140,.14),transparent 70%);
+}
+header::after{
+  content:"";position:absolute;bottom:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-3),var(--gold),var(--gold-2),var(--gold));
+  background-size:200% 100%;animation:slideGold 6s linear infinite;
+}
+@keyframes slideGold{to{background-position:200% 0}}
+.logo{
+  width:56px;height:56px;border-radius:16px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--gold-3),var(--gold),var(--gold-2));
+  color:var(--ink);display:grid;place-items:center;font-weight:900;font-size:28px;
+  box-shadow:0 6px 20px rgba(201,150,43,.45);position:relative;overflow:hidden;
+}
+.logo img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+header h1{font-size:24px;font-weight:900;letter-spacing:-.5px;line-height:1.2}
+header p{opacity:.7;font-size:13px;margin-top:3px;font-weight:500}
+.stats{margin-right:auto;display:flex;text-align:center}
+.stats>div{padding:0 22px;border-right:1px solid rgba(255,255,255,.1);min-width:110px}
+.stats>div:last-child{border-right:0}
+.stats b{display:block;font-size:20px;font-weight:900;color:var(--gold-3);margin-bottom:2px;font-family:var(--font-num)}
+
+/* TABS */
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.tab{
+  padding:12px 22px;border:1.5px solid transparent;border-radius:var(--r-md);
+  background:var(--surface);font-weight:700;font-size:14px;cursor:pointer;
+  color:var(--slate-600);transition:all var(--dur) var(--ease);
+  box-shadow:var(--sh-sm);display:inline-flex;align-items:center;gap:8px;
+  position:relative;overflow:hidden;font-family:var(--font);
+}
+.tab::before{
+  content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--teal),var(--teal-2));
+  opacity:0;transition:opacity var(--dur) var(--ease);z-index:-1;
+}
+.tab:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-2px);box-shadow:var(--sh-md)}
+.tab.on{color:#fff;border-color:transparent;transform:translateY(-2px);box-shadow:var(--sh-teal)}
+.tab.on::before{opacity:1}
+
+/* PANES */
+.pane{display:none;background:var(--surface);border-radius:var(--r-lg);padding:28px;box-shadow:var(--sh-md)}
+.pane.on{display:block;animation:fadeUp .35s var(--ease-out)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h2{font-size:20px;font-weight:800;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:4px;height:22px;border-radius:2px;background:linear-gradient(180deg,var(--teal),var(--gold))}
+h3{font-size:15px;font-weight:700;color:var(--slate-600);margin-bottom:12px}
+
+/* FORM */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:18px}
+.f{display:flex;flex-direction:column;gap:7px;position:relative}
+.f label{font-size:13px;font-weight:700;color:var(--slate-600)}
+input,select,textarea{
+  padding:12px 14px;border:1.5px solid var(--slate-200);border-radius:var(--r-sm);
+  font-size:14px;background:var(--surface);transition:all var(--dur) var(--ease);
+  color:var(--ink);font-family:var(--font);font-weight:600;width:100%;
+}
+input::placeholder{color:var(--slate-400);font-weight:400}
+input:focus,select:focus,textarea:focus{
+  outline:0;border-color:var(--teal);background:#fff;
+  box-shadow:0 0 0 4px var(--teal-soft);
+}
+input[readonly]{background:var(--slate-100);cursor:default;color:var(--slate-700)}
+select{
+  cursor:pointer;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:left 14px center;padding-left:38px;
+}
+input[type="number"]{font-family:var(--font-num);font-weight:700}
+
+/* BUTTONS */
+.btn{
+  padding:12px 24px;border:0;border-radius:var(--r-sm);font-weight:700;font-size:14px;
+  cursor:pointer;background:linear-gradient(135deg,var(--teal),var(--teal-2));color:#fff;
+  transition:all var(--dur) var(--ease);display:inline-flex;align-items:center;
+  justify-content:center;gap:8px;box-shadow:0 4px 14px rgba(14,138,140,.3);
+  font-family:var(--font);position:relative;overflow:hidden;white-space:nowrap;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(14,138,140,.4)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.gray{background:linear-gradient(135deg,#64748b,#475569)}
+.btn.red{background:linear-gradient(135deg,#e05a5a,var(--red-2))}
+.btn.gold{background:linear-gradient(135deg,var(--gold-3),var(--gold),var(--gold-2));color:var(--ink)}
+.btn.green{background:linear-gradient(135deg,var(--green-2),var(--green))}
+.btn.lg{padding:14px 28px;font-size:15px}
+.btn.sm{padding:8px 16px;font-size:13px}
+.btn.xs{padding:5px 10px;font-size:11.5px;border-radius:var(--r-xs)}
+
+/* LIVE PRICE */
+.live{
+  background:linear-gradient(135deg,var(--ink) 0%,var(--ink-2) 100%);
+  color:#fff;border-radius:var(--r-md);padding:20px 26px;margin:10px 0 18px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+  box-shadow:var(--sh-md);isolation:isolate;position:relative;overflow:hidden;
+}
+.live::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(circle 300px at 15% 50%,rgba(201,150,43,.16),transparent 70%);
+}
+.live small{opacity:.65;display:block;font-size:12px;margin-bottom:3px}
+.live .big{font-size:32px;font-weight:900;color:var(--gold-3);font-family:var(--font-num)}
+
+/* CHIPS */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center;font-size:13px;color:var(--slate-500);font-weight:600}
+.chip{padding:7px 16px;border-radius:var(--r-full);background:var(--slate-100);font-size:12.5px;font-weight:700;cursor:pointer;border:1.5px solid transparent;transition:all var(--dur) var(--ease)}
+.chip:hover{border-color:var(--teal);background:var(--teal-soft);color:var(--teal);transform:translateY(-2px)}
+
+/* ACCESSORIES */
+.acc-section{
+  background:linear-gradient(135deg,#f0f9ff,#eff6ff);
+  border:1.5px dashed #93c5fd;border-radius:var(--r-md);
+  padding:16px 18px;margin:16px 0 18px;
+}
+.acc-section h4{
+  font-size:13.5px;font-weight:800;color:#1e40af;margin-bottom:12px;
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:space-between;
+}
+.acc-section h4 span{display:flex;align-items:center;gap:6px}
+.acc-row{
+  display:grid;grid-template-columns:2fr 1fr auto;gap:8px;margin-bottom:8px;align-items:center;
+  animation:pop .3s var(--ease-out);
+}
+.acc-row input{padding:9px 12px;font-size:13px}
+.acc-row .del-btn{
+  width:34px;height:34px;border-radius:8px;border:0;
+  background:rgba(214,69,69,.1);color:var(--red);cursor:pointer;
+  font-size:14px;font-weight:900;display:grid;place-items:center;
+  transition:all var(--dur) var(--ease);
+}
+.acc-row .del-btn:hover{background:var(--red);color:#fff;transform:scale(1.1)}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.acc-empty{text-align:center;color:#3b82f6;font-size:12.5px;padding:8px;font-weight:600;opacity:.75}
+
+/* CART */
+.cart{position:sticky;top:20px;background:var(--surface);border-radius:var(--r-lg);padding:22px;box-shadow:var(--sh-md)}
+.cart h3{margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:800}
+.cart h3 span:last-child{color:var(--slate-600);font-size:12px;background:var(--slate-100);padding:3px 12px;border-radius:var(--r-full)}
+.ci{display:flex;gap:12px;padding:14px;border-radius:var(--r-sm);background:var(--slate-50);margin-bottom:10px;animation:pop .3s var(--ease-out);border:1.5px solid transparent;transition:all var(--dur) var(--ease)}
+.ci:hover{border-color:rgba(14,138,140,.25);background:#fff;box-shadow:var(--sh-sm)}
+.ci div{flex:1;font-size:13px;line-height:1.55;min-width:0}
+.ci b{display:block;font-size:13px;margin-bottom:3px;word-break:break-word}
+.ci span{color:var(--slate-500);font-size:12px;display:block;margin-bottom:4px;word-break:break-word}
+.ci em{font-style:normal;font-weight:800;color:var(--teal-2);font-size:14px;font-family:var(--font-num)}
+.ci button{border:0;background:rgba(214,69,69,.1);color:var(--red);cursor:pointer;font-size:14px;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex-shrink:0;align-self:center;font-weight:900;transition:all var(--dur) var(--ease)}
+.ci button:hover{background:var(--red);color:#fff;transform:scale(1.1) rotate(90deg)}
+.empty{text-align:center;color:var(--slate-400);padding:36px 14px;font-size:13px;line-height:1.9;font-weight:500}
+.empty::before{content:"🛒";display:block;font-size:40px;margin-bottom:12px;opacity:.35}
+.tot{border-top:2px dashed var(--slate-300);margin-top:14px;padding-top:16px;font-weight:900;font-size:19px;display:flex;justify-content:space-between;font-family:var(--font-num)}
+.tot span:last-child{color:var(--teal-2)}
+
+.hrow{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.hrow label{width:90px;font-weight:700;font-size:13px;color:var(--slate-600)}
+.hrow input{flex:1}
+
+/* HISTORY */
+.hist{display:flex;gap:12px;align-items:center;padding:16px 18px;border:1.5px solid var(--slate-200);border-radius:var(--r-md);margin-bottom:10px;flex-wrap:wrap;transition:all var(--dur) var(--ease);background:#fff}
+.hist:hover{border-color:var(--teal);box-shadow:var(--sh-sm);transform:translateX(-3px)}
+.hist .n{font-weight:900;color:var(--teal-2);font-family:var(--font-num);font-size:14px;background:var(--teal-soft);padding:4px 12px;border-radius:var(--r-xs)}
+.hist .sp{flex:1;min-width:160px;line-height:1.5}
+.hist .sp b{font-size:14px}
+.hist .sp small{color:var(--slate-500);font-size:12px;font-family:var(--font-num)}
+.badge{padding:5px 14px;border-radius:var(--r-full);font-size:12px;font-weight:800}
+.b-paid{background:#d6f3e4;color:var(--green)}
+.b-part{background:#fdf0cf;color:#8a6208}
+.b-un{background:#fadada;color:#a12d2d}
+
+/* TOAST */
+#toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);
+  background:linear-gradient(135deg,var(--ink),var(--ink-2));color:#fff;
+  padding:14px 28px;border-radius:var(--r-md);font-weight:700;font-size:14px;
+  opacity:0;transition:all .4s var(--ease-out);z-index:9999;box-shadow:var(--sh-lg);
+  border-right:4px solid var(--gold);pointer-events:none;max-width:90vw;
+}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* INVOICE */
+.inv{max-width:840px;margin:24px auto 0;background:#fff;border:1px solid var(--slate-300);position:relative;overflow:hidden;box-shadow:var(--sh-lg);display:flex;flex-direction:column;border-radius:2px}
+.inv-top{background:linear-gradient(135deg,var(--ink),var(--ink-2));color:#fff;padding:18px 30px;display:flex;align-items:center;gap:18px;border-bottom:6px solid var(--gold);position:relative;overflow:hidden}
+.inv-top::before{content:"";position:absolute;inset:0;background:radial-gradient(circle 300px at 10% 50%,rgba(201,150,43,.16),transparent 70%);pointer-events:none}
+.inv-top .logo{width:48px;height:48px;font-size:24px}
+.inv-top .logo img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+.inv-top h1{font-size:22px;font-weight:900}
+.inv-top p{opacity:.7;font-size:11px;line-height:1.6}
+.inv-no{margin-right:auto;text-align:left}
+.inv-no small{opacity:.6;display:block;font-size:11px;margin-bottom:3px}
+.inv-no b{font-size:18px;color:var(--gold-3);direction:ltr;display:block;font-family:var(--font-num);font-weight:900}
+.inv-body{flex:1;display:flex;flex-direction:column;padding:22px 30px;position:relative}
+.bot{margin-top:auto;padding-top:20px}
+.meta{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px}
+.meta div{background:var(--slate-50);border-right:3px solid var(--teal);padding:9px 14px;border-radius:var(--r-xs);font-size:11.5px;line-height:1.6}
+.meta small{color:var(--slate-500);display:block;font-size:10px;margin-bottom:3px}
+.meta b{font-size:12.5px;font-weight:800}
+.it{width:100%;border-collapse:collapse;font-size:14px}
+.it th{background:linear-gradient(135deg,var(--teal),var(--teal-2));color:#fff;padding:12px;text-align:right;font-weight:800;font-size:13px}
+.it th:first-child{border-radius:0 var(--r-xs) 0 0}
+.it th:last-child{border-radius:var(--r-xs) 0 0 0}
+.it td{padding:13px 12px;border-bottom:1px solid var(--slate-200);vertical-align:top}
+.it tr:nth-child(even) td{background:var(--slate-50)}
+.it td small{color:var(--slate-500);display:block;margin-top:4px;font-size:12px}
+.it .n{text-align:left;white-space:nowrap;font-weight:800;color:var(--teal-2);font-family:var(--font-num)}
+.sum{display:flex;gap:22px;margin-top:26px;align-items:stretch;flex-wrap:wrap}
+.sum .pay{flex:1;min-width:230px;background:var(--slate-50);border-radius:var(--r-md);padding:18px;border:1px solid var(--slate-200)}
+.bar{height:14px;border-radius:var(--r-full);background:var(--slate-300);overflow:hidden;margin:12px 0}
+.bar i{display:block;height:100%;border-radius:var(--r-full);background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .7s var(--ease-out)}
+.sum .totals{width:310px;border:2px solid var(--ink);border-radius:var(--r-md);overflow:hidden}
+.totals div{display:flex;justify-content:space-between;padding:11px 18px;font-size:14px;border-bottom:1px solid var(--slate-200);font-weight:600}
+.totals div span:last-child{font-family:var(--font-num);font-weight:800}
+.totals .g{background:linear-gradient(135deg,var(--ink),var(--ink-2));color:#fff;font-size:18px;font-weight:900;border:0;padding:14px 18px}
+.totals .g span:last-child{color:var(--gold-3)}
+.stamp{position:absolute;top:150px;left:40px;transform:rotate(-14deg);border:4px double;padding:8px 24px;font-size:26px;font-weight:900;border-radius:var(--r-sm);opacity:.22;pointer-events:none;letter-spacing:2px}
+.st-paid{color:var(--green)}.st-part{color:#b07d0a}.st-un{color:#a12d2d}
+.terms{margin-top:26px;padding:16px 20px;background:#fffaf0;border:1px dashed var(--gold);border-radius:var(--r-sm);font-size:13px;line-height:1.8}
+.sigs{display:flex;justify-content:space-around;margin-top:52px}
+.sigs div{width:200px;border-top:2px solid var(--ink);text-align:center;padding-top:10px;font-size:13px;font-weight:700;color:var(--slate-600)}
+.inv-foot{background:var(--slate-100);text-align:center;padding:14px;font-size:12.5px;color:var(--slate-600);font-weight:700;border-top:3px solid var(--gold)}
+
+/* DASHBOARD */
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:22px}
+.kpi{background:var(--surface);border-radius:var(--r-md);padding:20px 22px;box-shadow:var(--sh-sm);position:relative;overflow:hidden;transition:all var(--dur) var(--ease)}
+.kpi:hover{transform:translateY(-3px);box-shadow:var(--sh-md)}
+.kpi::before{content:"";position:absolute;top:0;right:0;width:4px;height:100%;background:linear-gradient(180deg,var(--teal),var(--gold))}
+.kpi .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;margin-bottom:12px;background:linear-gradient(135deg,rgba(14,138,140,.1),rgba(201,150,43,.1))}
+.kpi .lbl{font-size:12px;font-weight:700;color:var(--slate-500);margin-bottom:4px}
+.kpi .val{font-size:26px;font-weight:900;font-family:var(--font-num);color:var(--ink);line-height:1.2}
+.kpi .val small{font-size:13px;font-weight:600;color:var(--slate-500);margin-right:4px}
+.dash-grid{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-bottom:18px}
+@media(max-width:900px){.dash-grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border-radius:var(--r-md);padding:20px;box-shadow:var(--sh-sm)}
+.card h4{font-size:15px;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.card h4::before{content:"";width:3px;height:16px;background:var(--teal);border-radius:2px}
+.chart-bars{display:flex;align-items:flex-end;gap:12px;height:200px;padding:16px 8px 0;border-bottom:2px solid var(--slate-200);position:relative}
+.chart-bars .bar-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;position:relative}
+.chart-bars .bar-fill{width:100%;max-width:60px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--teal),var(--teal-2));transition:all .6s var(--ease-out);min-height:4px;position:relative}
+.chart-bars .bar-fill:hover{background:linear-gradient(180deg,var(--gold-3),var(--gold))}
+.chart-bars .bar-fill::after{content:attr(data-val);position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:800;color:var(--ink);font-family:var(--font-num);opacity:0;transition:opacity .2s;background:#fff;padding:2px 6px;border-radius:4px;box-shadow:var(--sh-sm);white-space:nowrap}
+.chart-bars .bar-fill:hover::after{opacity:1}
+.chart-bars .bar-lbl{font-size:11px;font-weight:700;color:var(--slate-500);position:absolute;bottom:-24px;left:0;right:0;text-align:center}
+.donut-wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+.donut{position:relative;width:160px;height:160px}
+.donut svg{transform:rotate(-90deg)}
+.donut .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.donut .center b{font-size:22px;font-weight:900;font-family:var(--font-num)}
+.donut .center small{font-size:11px;color:var(--slate-500);font-weight:600}
+.legend{display:flex;flex-direction:column;gap:8px;width:100%}
+.legend .lg{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600}
+.legend .dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.legend .lg .name{flex:1;color:var(--slate-600)}
+.legend .lg b{font-family:var(--font-num)}
+.top-table{width:100%;border-collapse:collapse;font-size:13px}
+.top-table th{text-align:right;padding:8px 10px;font-size:11px;font-weight:700;color:var(--slate-500);border-bottom:2px solid var(--slate-200)}
+.top-table td{padding:10px;border-bottom:1px solid var(--slate-100);font-weight:600}
+.top-table .rank{width:26px;height:26px;border-radius:50%;background:var(--slate-100);color:var(--slate-600);display:inline-grid;place-items:center;font-weight:900;font-size:12px}
+.top-table tr:nth-child(1) .rank{background:linear-gradient(135deg,var(--gold-3),var(--gold));color:var(--ink)}
+.top-table .amt{font-family:var(--font-num);font-weight:800;color:var(--teal-2);text-align:left;white-space:nowrap}
+.recent-item{display:flex;gap:12px;padding:11px 12px;border-radius:var(--r-sm);background:var(--slate-50);margin-bottom:8px;align-items:center;transition:all var(--dur) var(--ease);border:1px solid transparent}
+.recent-item:hover{border-color:var(--teal);background:#fff}
+.recent-item .no{font-family:var(--font-num);font-weight:900;font-size:12px;color:var(--teal-2);background:var(--teal-soft);padding:3px 10px;border-radius:6px}
+.recent-item .nm{flex:1;font-size:13px;font-weight:700}
+.recent-item .am{font-family:var(--font-num);font-weight:800;font-size:13px}
+
+/* SETTINGS */
+.settings-tabs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap;border-bottom:2px solid var(--slate-200)}
+.settings-tabs button{padding:10px 18px;border:0;background:transparent;font-family:var(--font);font-weight:700;font-size:13.5px;cursor:pointer;color:var(--slate-500);border-bottom:3px solid transparent;margin-bottom:-2px;transition:all var(--dur) var(--ease)}
+.settings-tabs button:hover{color:var(--teal)}
+.settings-tabs button.on{color:var(--teal);border-bottom-color:var(--teal)}
+.settings-pane{display:none}
+.settings-pane.on{display:block;animation:fadeUp .3s var(--ease-out)}
+.settings-info{background:linear-gradient(135deg,#eff6ff,#f0f9ff);border:1px solid #bfdbfe;border-radius:var(--r-sm);padding:14px 16px;font-size:12.5px;line-height:1.7;color:#1e40af;margin-bottom:18px;display:flex;gap:10px}
+.settings-info::before{content:"ℹ️";font-size:16px;flex-shrink:0}
+
+.logo-upload{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:16px;background:var(--slate-50);border-radius:var(--r-md);margin-bottom:18px;border:1.5px dashed var(--slate-300)}
+.logo-preview{width:80px;height:80px;border-radius:16px;background:linear-gradient(135deg,var(--gold-3),var(--gold));display:grid;place-items:center;font-size:32px;font-weight:900;color:var(--ink);overflow:hidden;flex-shrink:0;box-shadow:var(--sh-sm)}
+.logo-preview img{width:100%;height:100%;object-fit:cover}
+.logo-upload .acts{flex:1;display:flex;flex-direction:column;gap:8px;min-width:200px}
+.logo-upload .acts label{font-size:12.5px;font-weight:700;color:var(--slate-600)}
+.logo-upload .acts input[type="file"]{padding:8px;font-size:12px;background:#fff;cursor:pointer}
+.logo-upload .acts input[type="file"]::file-selector-button{padding:6px 12px;border:0;border-radius:6px;background:var(--teal);color:#fff;font-weight:700;cursor:pointer;margin-left:8px;font-family:var(--font);font-size:12px}
+
+.price-group{margin-bottom:22px;background:var(--slate-50);border-radius:var(--r-md);padding:16px 18px;border:1px solid var(--slate-200)}
+.price-group h4{font-size:14px;font-weight:800;color:var(--ink);margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.price-group h4 span{flex:1;display:flex;align-items:center;gap:6px}
+.price-item{display:grid;grid-template-columns:1fr 130px auto;gap:10px;align-items:center;padding:10px 12px;background:#fff;border-radius:var(--r-sm);margin-bottom:8px;border:1.5px solid var(--slate-200);transition:all var(--dur) var(--ease)}
+.price-item:hover{border-color:var(--teal);box-shadow:var(--sh-sm)}
+.price-item input{padding:8px 10px;font-size:13px}
+.price-item input[type="number"]{text-align:left;font-family:var(--font-num)}
+.price-item .del-btn{width:32px;height:32px;border-radius:8px;border:0;background:rgba(214,69,69,.1);color:var(--red);cursor:pointer;font-size:13px;font-weight:900;display:grid;place-items:center;transition:all var(--dur) var(--ease)}
+.price-item .del-btn:hover{background:var(--red);color:#fff;transform:scale(1.1)}
+.price-item.new-item{animation:pop .3s var(--ease-out);border-color:var(--gold);background:#fffef7}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .app{grid-template-columns:1fr}
+  .cart{position:static}
+  .stats>div{padding:0 16px;min-width:90px}
+  .stats b{font-size:18px}
+}
+@media(max-width:768px){
+  body{padding:12px}
+  header{padding:16px 18px;gap:12px}
+  header h1{font-size:19px}
+  .logo{width:46px;height:46px;font-size:23px}
+  .stats{display:none}
+  .pane{padding:20px}
+  h2{font-size:18px}
+  .tabs{gap:6px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{padding:11px 16px;font-size:13px;flex-shrink:0}
+  .live .big{font-size:26px}
+  .meta{grid-template-columns:1fr}
+  .sum{flex-direction:column}
+  .sum .totals{width:100%}
+  .inv-body{padding:16px 20px}
+  .dash{grid-template-columns:1fr 1fr}
+  .kpi .val{font-size:22px}
+  .dash-grid{grid-template-columns:1fr}
+  .price-item{grid-template-columns:1fr auto}
+  .price-item input[type="number"]{grid-column:1/-1;width:100%}
+  .gear-btn{top:auto;bottom:24px;left:16px;width:48px;height:48px;font-size:20px}
+  .acc-row{grid-template-columns:1fr 100px auto}
+}
+@media(max-width:480px){
+  .grid{grid-template-columns:1fr}
+  .dash{grid-template-columns:1fr}
+  .acc-row{grid-template-columns:1fr 90px auto;gap:6px}
+  .settings-tabs{flex-wrap:nowrap;overflow-x:auto}
+  .settings-tabs button{padding:8px 14px;font-size:12.5px;flex-shrink:0}
+}
+
+/* PRINT */
+@page{size:A4;margin:0}
+@media print{
+  html,body{width:210mm;margin:0;padding:0;background:#fff}
+  body::before{display:none}
+  .app{display:block}
+  header,.tabs,.cart,.pane:not(#invoice),.noprint,#toast,.edit-banner,.gear-btn,.pwd-overlay{display:none!important}
+  .pane{padding:0;box-shadow:none;display:block;border:0;background:transparent}
+  #invoice>*:not(#prev){display:none!important}
+  #prev{padding:8mm}
+  .inv{box-shadow:none;margin:0;border:0;width:194mm;max-width:none;break-inside:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .meta{grid-template-columns:1fr 1fr 1fr!important;gap:6px}
+  .sum{flex-wrap:nowrap!important;gap:12px}
+  .sum .totals{width:270px}
+  .inv-top{padding:10px 20px}
+  .inv-top .logo{width:36px;height:36px;font-size:20px}
+  .inv-top h1{font-size:18px}
+  .inv-top p{font-size:10px}
+  .inv-no b{font-size:15px}
+  .inv-body{padding:12px 20px}
+  .it td,.it th{padding:7px 8px;font-size:12px}
+  .sigs{margin-top:30px}
+  .terms{margin-top:14px;padding:10px 14px;font-size:12px}
+  .stamp{top:70px;opacity:.18}
+  .live{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:var(--r-xs)}
+</style>
+</head>
+<body>
+
+<button class="gear-btn" id="gearBtn" title="الإعدادات (محمية)" aria-label="الإعدادات">⚙️</button>
+
+<div class="pwd-overlay" id="pwdOverlay">
+  <div class="pwd-box">
+    <div class="ico">🔒</div>
+    <h3>الإعدادات محمية</h3>
+    <p>أدخل كلمة المرور للوصول إلى الإعدادات</p>
+    <input type="password" id="pwdInput" placeholder="••••" inputmode="numeric" maxlength="12" autocomplete="off">
+    <div class="err" id="pwdErr"></div>
+    <div class="btn-row">
+      <button class="btn gray" id="pwdCancel">إلغاء</button>
+      <button class="btn" id="pwdOk">دخول</button>
+    </div>
+  </div>
+</div>
+
+<div class="app">
+
+<div class="edit-banner" id="editBanner">
+  <div class="ico">✏️</div>
+  <div class="txt">
+    <b>أنت في وضع التعديل</b>
+    <small>تعدّل الفاتورة رقم <code id="editNo">—</code></small>
+  </div>
+  <div class="acts">
+    <button class="btn gold sm" id="saveEdit">💾 حفظ التعديلات</button>
+    <button class="btn gray sm" id="cancelEdit">✖ إلغاء</button>
+  </div>
+</div>
+
+<header>
+  <div class="logo" id="hLogo">م</div>
+  <div>
+    <h1 id="hName">المبارك هاوس</h1>
+    <p id="hTag">للحلول المتكاملة — ألمنيوم • مطابخ • تشطيبات</p>
+  </div>
+  <div class="stats">
+    <div><b id="stN">0</b><span>فاتورة</span></div>
+    <div><b id="stT">0</b><span>إجمالي المبيعات</span></div>
+    <div><b id="stR">0</b><span>متبقي</span></div>
+  </div>
+</header>
+
+<main>
+<div class="tabs" role="tablist">
+  <button class="tab" data-t="dashboard">📊 الداشبورد</button>
+  <button class="tab on" data-t="windows">🪟 أبواب وشبابيك</button>
+  <button class="tab" data-t="kitchen">🍳 المطابخ</button>
+  <button class="tab" data-t="invoice">📄 الفاتورة</button>
+  <button class="tab" data-t="history">📋 السجل</button>
+  <button class="tab" data-t="settings">⚙️ الإعدادات</button>
+</div>
+
+<section id="dashboard" class="pane">
+<h2>لوحة المعلومات</h2>
+<div class="dash">
+  <div class="kpi"><div class="ic">📄</div><div class="lbl">إجمالي الفواتير</div><div class="val" id="dN">0</div></div>
+  <div class="kpi"><div class="ic">💰</div><div class="lbl">إجمالي المبيعات</div><div class="val" id="dT">0<small>ج.م</small></div></div>
+  <div class="kpi"><div class="ic">✅</div><div class="lbl">المحصَّل</div><div class="val" id="dP">0<small>ج.م</small></div></div>
+  <div class="kpi"><div class="ic">⏳</div><div class="lbl">المتبقي</div><div class="val" id="dR">0<small>ج.م</small></div></div>
+</div>
+<div class="dash-grid">
+  <div class="card">
+    <h4>📈 المبيعات (آخر 6 أشهر)</h4>
+    <div class="chart-bars" id="chartBars"></div>
+    <div style="height:22px"></div>
+  </div>
+  <div class="card">
+    <h4>💳 حالة السداد</h4>
+    <div class="donut-wrap">
+      <div class="donut" id="donutChart"></div>
+      <div class="legend" id="donutLegend"></div>
+    </div>
+  </div>
+</div>
+<div class="dash-grid">
+  <div class="card">
+    <h4>🏆 أفضل العملاء</h4>
+    <table class="top-table" id="topCustomers">
+      <thead><tr><th style="width:36px">#</th><th>العميل</th><th>الفواتير</th><th style="text-align:left">الإجمالي</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h4>🕐 آخر الفواتير</h4>
+    <div id="recentInvoices"></div>
+  </div>
+</div>
+<div class="dash" style="grid-template-columns:1fr 1fr">
+  <div class="kpi"><div class="ic">📊</div><div class="lbl">متوسط قيمة الفاتورة</div><div class="val" id="dAvg">0<small>ج.م</small></div></div>
+  <div class="kpi"><div class="ic">📈</div><div class="lbl">نسبة التحصيل</div><div class="val" id="dRate">0<small>%</small></div></div>
+</div>
+</section>
+
+<section id="windows" class="pane on">
+<h2>حساب الأبواب والشبابيك</h2>
+<div class="chips">
+  <span>المقاسات الشائعة:</span>
+  <span class="chip" data-w="1.2" data-h="1.2">شباك 120×120</span>
+  <span class="chip" data-w="1.5" data-h="1.2">شباك 150×120</span>
+  <span class="chip" data-w="0.9" data-h="2.1">باب 90×210</span>
+  <span class="chip" data-w="1.8" data-h="2.1">بلكونة 180×210</span>
+</div>
+<div class="grid">
+  <div class="f"><label>نوع القطاع</label><select id="sec"></select></div>
+  <div class="f"><label>الزجاج</label><select id="gl"></select></div>
+  <div class="f"><label>العرض (م)</label><input type="number" id="w" step="0.01" min="0" placeholder="0.00"></div>
+  <div class="f"><label>الارتفاع (م)</label><input type="number" id="h" step="0.01" min="0" placeholder="0.00"></div>
+  <div class="f"><label>الكمية</label><input type="number" id="q" value="1" min="1"></div>
+</div>
+
+<div class="acc-section">
+  <h4>
+    <span>🔧 إكسسوارات إضافية</span>
+    <button class="btn sm" id="addAccW" type="button" style="padding:6px 14px;font-size:12px">➕ إضافة إكسسوار</button>
+  </h4>
+  <div id="accListW"></div>
+</div>
+
+<div class="live"><div><small id="wInfo">أدخل العرض والارتفاع</small>السعر النهائي</div><div class="big" id="wTot">0 جنيه</div></div>
+<button class="btn gold lg" id="addW">➕ أضف للطلب</button>
+</section>
+
+<section id="kitchen" class="pane">
+<h2>حساب المطابخ</h2>
+<div class="grid">
+  <div class="f"><label>نوع المطبخ</label><select id="kt"></select></div>
+  <div class="f"><label>الطول (م)</label><input type="number" id="kl" step="0.01" min="0" placeholder="0.00"></div>
+  <div class="f"><label>الأسطح</label><select id="ct"></select></div>
+  <div class="f"><label>مساحة السطح (م²)</label><input type="number" id="ca" step="0.01" value="0" min="0"></div>
+</div>
+<h3>ارتفاعات الوحدات (سم)</h3>
+<div class="hrow"><label>سفلي</label><input type="number" id="h0" value="90"></div>
+<div class="hrow"><label>علوي 1</label><input type="number" id="h1" value="70"></div>
+<div class="hrow"><label>علوي 2</label><input type="number" id="h2" value="0"></div>
+
+<div class="acc-section">
+  <h4>
+    <span>🔧 إكسسوارات إضافية</span>
+    <button class="btn sm" id="addAccK" type="button" style="padding:6px 14px;font-size:12px">➕ إضافة إكسسوار</button>
+  </h4>
+  <div id="accListK"></div>
+</div>
+
+<div class="live"><div><small id="kInfo">أدخل الطول</small>السعر النهائي</div><div class="big" id="kTot">0 جنيه</div></div>
+<button class="btn gold lg" id="addK">➕ أضف للطلب</button>
+</section>
+
+<section id="invoice" class="pane">
+<h2 id="invTitle">إنشاء فاتورة</h2>
+<div class="grid">
+  <div class="f"><label>رقم الفاتورة</label><input id="no" readonly style="font-weight:900;direction:ltr;text-align:right;font-family:var(--font-num)"></div>
+  <div class="f"><label>اسم العميل</label><input id="cn" autocomplete="name"></div>
+  <div class="f"><label>الهاتف</label><input id="cp" inputmode="tel" autocomplete="tel"></div>
+  <div class="f"><label>العنوان</label><input id="ad" autocomplete="street-address"></div>
+  <div class="f"><label>التاريخ</label><input type="date" id="dt"></div>
+  <div class="f"><label>التسليم بعد (يوم)</label><input type="number" id="dd" value="15" min="0"></div>
+  <div class="f"><label>نقل وتركيب</label><input type="number" id="tr" value="0" min="0"></div>
+  <div class="f"><label>خصم</label><input type="number" id="ds" value="0" min="0"></div>
+  <div class="f"><label>دفعة مقدمة</label><input type="number" id="ap" value="0" min="0"></div>
+  <div class="f"><label>المتبقي</label><input id="rm" readonly style="font-weight:900;background:#fff8e1;color:var(--teal-2);font-family:var(--font-num)"></div>
+</div>
+<div class="f" style="margin-bottom:18px"><label>ملاحظات</label><input id="nt" placeholder="ضمان سنة — الدفعة النهائية قبل التركيب"></div>
+<button class="btn lg" id="mk">📄 إنشاء وحفظ الفاتورة</button>
+<button class="btn gray" id="pr">🖨️ طباعة</button>
+<button class="btn red" id="cl">🗑️ فاتورة جديدة</button>
+<div id="prev" style="display:none"><div class="inv" id="invc"></div></div>
+</section>
+
+<section id="history" class="pane">
+<h2>سجل الفواتير</h2>
+<input id="sq" placeholder="🔍 ابحث بالاسم أو الرقم..." style="width:100%;margin-bottom:16px">
+<div id="hl"></div>
+</section>
+
+<section id="settings" class="pane">
+<h2>الإعدادات</h2>
+<div class="settings-tabs">
+  <button class="on" data-s="company">🏢 بيانات الشركة</button>
+  <button data-s="prices">💰 أسعار الخامات</button>
+  <button data-s="security">🔒 الأمان</button>
+</div>
+
+<div class="settings-pane on" id="set-company">
+  <div class="settings-info">هذه البيانات تظهر على الفواتير المطبوعة (الرأس والتذييل).</div>
+
+  <div class="logo-upload">
+    <div class="logo-preview" id="logoPreview">م</div>
+    <div class="acts">
+      <label>شعار الشركة (صورة)</label>
+      <input type="file" id="logoFile" accept="image/png,image/jpeg,image/svg+xml,image/webp">
+      <button class="btn sm gray" id="logoRemove" type="button" style="align-self:flex-start">🗑️ حذف الشعار (استخدام حرف)</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="f"><label>اسم الشركة</label><input id="setName"></div>
+    <div class="f"><label>حرف بديل للشعار (إذا لم توجد صورة)</label><input id="setLogo" maxlength="2"></div>
+    <div class="f"><label>الهاتف</label><input id="setPhone" inputmode="tel"></div>
+    <div class="f"><label>العنوان</label><input id="setAddress"></div>
+    <div class="f" style="grid-column:1/-1"><label>النص التعريفي (Tagline)</label><input id="setTag"></div>
+    <div class="f" style="grid-column:1/-1"><label>نص تذييل الفاتورة</label><input id="setFooter"></div>
+    <div class="f" style="grid-column:1/-1"><label>الملاحظات الافتراضية</label><input id="setNotes"></div>
+  </div>
+  <button class="btn lg" id="saveCompany">💾 حفظ بيانات الشركة</button>
+</div>
+
+<div class="settings-pane" id="set-prices">
+  <div class="settings-info">عند تعديل أي سعر أو إضافة نوع جديد هنا، يتم تطبيقه فوراً على قوائم الحسابات والفواتير الجديدة.</div>
+
+  <div class="price-group">
+    <h4><span>🪟 قطاعات الألمنيوم</span><button class="btn sm green" data-add="sec">➕ إضافة نوع</button></h4>
+    <div id="pSecList"></div>
+  </div>
+
+  <div class="price-group">
+    <h4><span>🪟 الزجاج (إضافات)</span><button class="btn sm green" data-add="gl">➕ إضافة نوع</button></h4>
+    <div id="pGlList"></div>
+  </div>
+
+  <div class="price-group">
+    <h4><span>🍳 أنواع المطابخ</span><button class="btn sm green" data-add="kt">➕ إضافة نوع</button></h4>
+    <div id="pKtList"></div>
+  </div>
+
+  <div class="price-group">
+    <h4><span>🍳 الأسطح</span><button class="btn sm green" data-add="ct">➕ إضافة نوع</button></h4>
+    <div id="pCtList"></div>
+  </div>
+
+  <button class="btn lg green" id="savePrices">💾 حفظ الأسعار</button>
+  <button class="btn gray" id="resetPrices">🔄 استعادة الافتراضي</button>
+</div>
+
+<div class="settings-pane" id="set-security">
+  <div class="settings-info">كلمة المرور هذه تحمي الوصول لصفحة الإعدادات من زر الترس العائم.</div>
+  <div class="grid">
+    <div class="f"><label>كلمة المرور الحالية</label><input type="password" id="curPwd" autocomplete="off"></div>
+    <div class="f"><label>كلمة المرور الجديدة</label><input type="password" id="newPwd" autocomplete="new-password"></div>
+    <div class="f"><label>تأكيد كلمة المرور</label><input type="password" id="newPwd2" autocomplete="new-password"></div>
+    <div class="f"><label>موضع زر الترس</label>
+      <select id="gearPos">
+        <option value="top">أعلى الصفحة (يسار)</option>
+        <option value="bottom">أسفل الصفحة (يسار)</option>
+      </select>
+    </div>
+  </div>
+  <button class="btn lg" id="saveSecurity">💾 حفظ إعدادات الأمان</button>
+</div>
+</section>
+</main>
+
+<aside class="cart">
+<h3><span>🧾 الطلب الحالي</span><span id="cc"></span></h3>
+<div id="cl2"></div>
+<div class="tot"><span>الإجمالي</span><span id="ct2">0</span></div>
+<button class="btn lg" style="width:100%;margin-top:16px" id="go">إلى الفاتورة ←</button>
+</aside>
+
+</div>
+<div id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const fmt = n => (+n||0).toLocaleString('en-US',{maximumFractionDigits:2});
+const p2 = n => String(n).padStart(2,'0');
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())};
+const fdO = d => p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear();
+const fd = s => /^\d{4}-\d{2}-\d{2}$/.test(s) ? s.split('-').reverse().join('/') : s;
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid = () => 'id_'+Math.random().toString(36).substr(2,9);
+
+const store = {
+  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+
+const DEFAULT_COMPANY = {
+  name:'المبارك هاوس', logo:'م', logoImg:null,
+  tag:'للحلول المتكاملة — ألمنيوم • مطابخ • تشطيبات',
+  phone:'010XXXXXXX', address:'القاهرة الجديدة',
+  footer:'شكراً لثقتكم في المبارك هاوس 🤝',
+  notes:'ضمان سنة — الدفعة النهائية قبل التركيب'
+};
+
+const DEFAULT_PRICES = {
+  sec:[
+    {id:uid(),name:'السعد',val:1200},
+    {id:uid(),name:'بي إس صغير',val:1450},
+    {id:uid(),name:'بي إس كبير',val:1650},
+    {id:uid(),name:'تانجو',val:1850},
+    {id:uid(),name:'جامبو',val:2100}
+  ],
+  gl:[
+    {id:uid(),name:'عادي',val:0},
+    {id:uid(),name:'دبل',val:250},
+    {id:uid(),name:'مقوى',val:400}
+  ],
+  kt:[
+    {id:uid(),name:'ألمنيوم عادي',val:2500},
+    {id:uid(),name:'ألمنيوم مط',val:3500},
+    {id:uid(),name:'كوريان',val:4500},
+    {id:uid(),name:'خشب MDF',val:5500},
+    {id:uid(),name:'خشب طبيعي',val:7000}
+  ],
+  ct:[
+    {id:uid(),name:'بدون',val:0},
+    {id:uid(),name:'رخام',val:1200},
+    {id:uid(),name:'كوارتز',val:1800},
+    {id:uid(),name:'جرانيت',val:2500}
+  ]
+};
+
+const DEFAULT_SECURITY = { pwd:'1234', gearPos:'top' };
+
+let company = store.get('mh_company', JSON.parse(JSON.stringify(DEFAULT_COMPANY)));
+let prices = store.get('mh_prices', JSON.parse(JSON.stringify(DEFAULT_PRICES)));
+let security = store.get('mh_security', JSON.parse(JSON.stringify(DEFAULT_SECURITY)));
+let items = store.get('mh_items',[]);
+let editMode = {active:false,seq:null,original:null,originalItems:null};
+
+/* Accessories — start empty, no auto row */
+let accW = [];
+let accK = [];
+
+let toastT;
+function toast(m){
+  const t=$('toast');t.textContent=m;t.classList.add('show');
+  clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2400);
+}
+
+/* PASSWORD */
+function askPassword(cb){
+  $('pwdOverlay').classList.add('on');
+  $('pwdInput').value=''; $('pwdErr').textContent='';
+  setTimeout(()=>$('pwdInput').focus(),100);
+  const close = ()=>{ $('pwdOverlay').classList.remove('on'); };
+  const ok = ()=>{ if($('pwdInput').value===security.pwd){ close(); cb(); } else { $('pwdErr').textContent='❌ كلمة المرور غير صحيحة'; $('pwdInput').value=''; $('pwdInput').focus(); } };
+  $('pwdOk').onclick=ok;
+  $('pwdCancel').onclick=close;
+  $('pwdInput').onkeydown=(e)=>{ if(e.key==='Enter') ok(); };
+}
+
+$('gearBtn').onclick=()=>askPassword(()=>{
+  show('settings');
+  document.querySelector('.app').scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+function applyGearPos(){
+  const b=$('gearBtn');
+  b.classList.toggle('bottom', security.gearPos==='bottom');
+  $('gearPos').value = security.gearPos;
+}
+
+/* COMPANY */
+function applyCompany(){
+  $('hName').textContent = company.name;
+  $('hTag').textContent = company.tag;
+  document.title = company.name + ' — نظام الفواتير الاحترافي';
+  const lg = $('hLogo');
+  if(company.logoImg){
+    lg.innerHTML = `<img src="${company.logoImg}" alt="شعار">`;
+  }else{
+    lg.textContent = company.logo || 'م';
+  }
+  const prev = $('logoPreview');
+  if(company.logoImg){
+    prev.innerHTML = `<img src="${company.logoImg}" alt="شعار">`;
+  }else{
+    prev.textContent = company.logo || 'م';
+  }
+  $('setName').value = company.name;
+  $('setLogo').value = company.logo;
+  $('setPhone').value = company.phone;
+  $('setAddress').value = company.address;
+  $('setTag').value = company.tag;
+  $('setFooter').value = company.footer;
+  $('setNotes').value = company.notes;
+}
+
+/* SELECTS */
+function buildSelect(id, arr, isGlass){
+  const sel = $(id);
+  const cur = sel.value;
+  sel.innerHTML = arr.map(o=>{
+    let label = o.name;
+    if(isGlass) label += o.val ? ` +${o.val}` : ' — شامل';
+    else label += ` — ${o.val} جنيه/م²`;
+    return `<option value="${o.val}">${esc(label)}</option>`;
+  }).join('');
+  if(cur && [...sel.options].some(o=>o.value===cur)) sel.value = cur;
+}
+function rebuildSelects(){
+  buildSelect('sec', prices.sec, false);
+  buildSelect('gl', prices.gl, true);
+  buildSelect('kt', prices.kt, false);
+  buildSelect('ct', prices.ct, false);
+}
+function txt(sel){
+  const o = sel.options[sel.selectedIndex];
+  return o ? o.text.split(' —')[0].split(' +')[0] : '';
+}
+
+/* PRICE SETTINGS */
+function syncPriceInputs(){[['pSecList','sec'],['pGlList','gl'],['pKtList','kt'],['pCtList','ct']].forEach(([id,k])=>$(id).querySelectorAll('.price-item').forEach(r=>{const i=+r.dataset.i;if(!prices[k][i])return;prices[k][i].name=r.querySelector('[data-field="name"]').value;prices[k][i].val=+r.querySelector('[data-field="val"]').value||0;}));}
+function renderPriceSettings(){
+  const build = (elId, arr, key) => {
+    $(elId).innerHTML = arr.map((o,i)=>`
+      <div class="price-item" data-key="${key}" data-i="${i}">
+        <input type="text" value="${esc(o.name)}" data-field="name" placeholder="اسم النوع">
+        <input type="number" min="0" value="${o.val}" data-field="val" placeholder="السعر">
+        <button class="del-btn" data-del="${key}" data-i="${i}" title="حذف">✕</button>
+      </div>
+    `).join('');
+  };
+  build('pSecList', prices.sec, 'sec');
+  build('pGlList', prices.gl, 'gl');
+  build('pKtList', prices.kt, 'kt');
+  build('pCtList', prices.ct, 'ct');
+
+  document.querySelectorAll('.price-item .del-btn').forEach(b=>b.onclick=()=>{
+    syncPriceInputs();
+    const key = b.dataset.del;
+    const idx = +b.dataset.i;
+    if(prices[key].length<=1) return toast('⚠️ يجب أن يبقى نوع واحد على الأقل');
+    if(!b.dataset.c){
+      b.dataset.c='1'; b.textContent='?';
+      setTimeout(()=>{b.dataset.c='';b.textContent='✕'},2000);
+      return;
+    }
+    prices[key].splice(idx,1);
+    renderPriceSettings();
+    toast('🗑️ تم الحذف — اضغط حفظ لتأكيد التطبيق');
+  });
+}
+
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{
+  syncPriceInputs();
+  const key = b.dataset.add;
+  prices[key].push({id:uid(),name:'نوع جديد',val:0});
+  renderPriceSettings();
+  const list = {sec:'pSecList',gl:'pGlList',kt:'pKtList',ct:'pCtList'}[key];
+  const last = $(list).lastElementChild;
+  if(last){ last.classList.add('new-item'); last.querySelector('input')?.focus(); }
+  toast('➕ أضيف نوع — عدّل الاسم والسعر ثم احفظ');
+});
+
+/* DASHBOARD */
+function renderDashboard(){
+  const h = store.get('mh_hist',[]);
+  const total = h.reduce((a,x)=>a+x.tot,0);
+  const paid = h.reduce((a,x)=>a+x.ap,0);
+  const rem = h.reduce((a,x)=>a+x.rem,0);
+  $('dN').textContent = h.length;
+  $('dT').innerHTML = fmt(total)+'<small>ج.م</small>';
+  $('dP').innerHTML = fmt(paid)+'<small>ج.م</small>';
+  $('dR').innerHTML = fmt(rem)+'<small>ج.م</small>';
+  $('dAvg').innerHTML = fmt(h.length ? total/h.length : 0)+'<small>ج.م</small>';
+  $('dRate').innerHTML = fmt(total ? Math.round(paid/total*100) : 0)+'<small>%</small>';
+
+  const months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  const now = new Date();
+  const data = [];
+  for(let i=5;i>=0;i--){
+    const d = new Date(now.getFullYear(), now.getMonth()-i, 1);
+    const m = d.getMonth(), y = d.getFullYear();
+    const sum = h.filter(x=>{
+      if(!x.date) return false;
+      const [yy,mm] = x.date.split('-').map(Number);
+      return yy===y && (mm-1)===m;
+    }).reduce((a,x)=>a+x.tot,0);
+    data.push({label:months[m].slice(0,3), val:sum});
+  }
+  const maxV = Math.max(...data.map(d=>d.val), 1);
+  $('chartBars').innerHTML = data.map(d=>`
+    <div class="bar-item">
+      <div class="bar-fill" style="height:${(d.val/maxV*100).toFixed(1)}%" data-val="${fmt(d.val)}"></div>
+      <span class="bar-lbl">${d.label}</span>
+    </div>`).join('');
+
+  const paidCnt = h.filter(x=>x.rem<=0).length;
+  const partCnt = h.filter(x=>x.rem>0 && x.ap>0).length;
+  const unCnt = h.filter(x=>x.ap<=0).length;
+  const totalCnt = h.length || 1;
+  const paidPct = paidCnt/totalCnt*100, partPct = partCnt/totalCnt*100, unPct = unCnt/totalCnt*100;
+  const R = 60, C = 2*Math.PI*R;
+  const pd = (paidPct/100)*C, pp = (partPct/100)*C, pu = (unPct/100)*C;
+  $('donutChart').innerHTML = `
+    <svg width="160" height="160" viewBox="0 0 160 160">
+      <circle cx="80" cy="80" r="${R}" fill="none" stroke="#e2e8f0" stroke-width="20"/>
+      <circle cx="80" cy="80" r="${R}" fill="none" stroke="#157347" stroke-width="20" stroke-dasharray="${pd} ${C-pd}" stroke-dashoffset="0"/>
+      <circle cx="80" cy="80" r="${R}" fill="none" stroke="#c9962b" stroke-width="20" stroke-dasharray="${pp} ${C-pp}" stroke-dashoffset="-${pd}"/>
+      <circle cx="80" cy="80" r="${R}" fill="none" stroke="#d64545" stroke-width="20" stroke-dasharray="${pu} ${C-pu}" stroke-dashoffset="-${pd+pp}"/>
+    </svg>
+    <div class="center"><b>${totalCnt}</b><small>فاتورة</small></div>`;
+  $('donutLegend').innerHTML = `
+    <div class="lg"><span class="dot" style="background:#157347"></span><span class="name">مدفوعة</span><b>${paidCnt}</b></div>
+    <div class="lg"><span class="dot" style="background:#c9962b"></span><span class="name">جزئي</span><b>${partCnt}</b></div>
+    <div class="lg"><span class="dot" style="background:#d64545"></span><span class="name">غير مدفوعة</span><b>${unCnt}</b></div>`;
+
+  const custMap = {};
+  h.forEach(x=>{
+    const k = (x.cn||'—').trim();
+    if(!custMap[k]) custMap[k] = {name:k, count:0, total:0};
+    custMap[k].count++;
+    custMap[k].total += x.tot;
+  });
+  const top = Object.values(custMap).sort((a,b)=>b.total-a.total).slice(0,5);
+  $('topCustomers').querySelector('tbody').innerHTML = top.length
+    ? top.map((c,i)=>`<tr><td><span class="rank">${i+1}</span></td><td>${esc(c.name)}</td><td>${c.count}</td><td class="amt">${fmt(c.total)}</td></tr>`).join('')
+    : '<tr><td colspan="4" style="text-align:center;color:var(--slate-400);padding:20px">لا توجد بيانات</td></tr>';
+
+  $('recentInvoices').innerHTML = h.length
+    ? h.slice(0,5).map(x=>`
+      <div class="recent-item">
+        <span class="no" dir="ltr">${esc(x.no)}</span>
+        <span class="nm">${esc(x.cn)}</span>
+        <span class="am">${fmt(x.tot)}</span>
+      </div>`).join('')
+    : '<div class="empty" style="padding:20px">لا توجد فواتير بعد</div>';
+}
+
+/* ACCESSORIES — manual add via button only */
+function renderAcc(containerId, arr, section){
+  const el = $(containerId);
+  if(arr.length === 0){
+    el.innerHTML = '<div class="acc-empty">لا توجد إكسسوارات — اضغط «➕ إضافة إكسسوار» لإضافة صف</div>';
+    return;
+  }
+  el.innerHTML = arr.map((a,i)=>`
+    <div class="acc-row">
+      <input type="text" placeholder="اسم الإكسسوار" value="${esc(a.name||'')}" data-sec="${section}" data-i="${i}" data-field="name">
+      <input type="number" min="0" placeholder="السعر" value="${a.val||''}" data-sec="${section}" data-i="${i}" data-field="val">
+      <button class="del-btn" data-sec="${section}" data-i="${i}" title="حذف">✕</button>
+    </div>
+  `).join('');
+
+  el.querySelectorAll('input').forEach(inp=>{
+    inp.oninput = ()=>{
+      const sec = inp.dataset.sec;
+      const idx = +inp.dataset.i;
+      const field = inp.dataset.field;
+      const target = sec==='w'?accW:accK;
+      target[idx][field] = inp.value;
+      if(sec==='w') calcW(); else calcK();
+    };
+  });
+
+  el.querySelectorAll('.del-btn').forEach(b=>b.onclick=()=>{
+    const sec = b.dataset.sec;
+    const idx = +b.dataset.i;
+    const target = sec==='w'?accW:accK;
+    target.splice(idx,1);
+    renderAcc(containerId, target, section);
+    if(sec==='w') calcW(); else calcK();
+  });
+}
+
+$('addAccW').onclick = ()=>{
+  accW.push({name:'',val:''});
+  renderAcc('accListW', accW, 'w');
+  setTimeout(()=>{
+    const last = $('accListW').lastElementChild;
+    if(last) last.querySelector('input')?.focus();
+  }, 50);
+};
+$('addAccK').onclick = ()=>{
+  accK.push({name:'',val:''});
+  renderAcc('accListK', accK, 'k');
+  setTimeout(()=>{
+    const last = $('accListK').lastElementChild;
+    if(last) last.querySelector('input')?.focus();
+  }, 50);
+};
+
+function getAccTotal(arr){
+  return arr.reduce((a,x)=> a + (+x.val||0), 0);
+}
+
+/* CALC WINDOWS */
+function calcW(){
+  const p=+$('sec').value + +$('gl').value;
+  const w=+$('w').value||0, h=+$('h').value||0;
+  const q=Math.max(1,+$('q').value||1);
+  const accTotal = getAccTotal(accW);
+  const area=w*h*q, tot=area*p+accTotal;
+  $('wInfo').textContent = area
+    ? `${q} × ${w} × ${h} = ${area.toFixed(2)} م² × ${fmt(p)} جنيه${accTotal?` + إكسسوارات ${fmt(accTotal)}`:''}`
+    : 'أدخل العرض والارتفاع';
+  $('wTot').textContent = fmt(tot)+' جنيه';
+  return {w,h,q,area,p,tot,accTotal};
+}
+['sec','gl','w','h','q'].forEach(i=>$(i).addEventListener('input',calcW));
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
+  $('w').value=c.dataset.w;$('h').value=c.dataset.h;calcW();toast('تم تعبئة المقاس');
+});
+$('addW').onclick=()=>{
+  const r=calcW();
+  if(!r.area) return toast('⚠️ أدخل المقاس أولاً');
+  const accList = accW.filter(a=>a.name || a.val).map(a=>`${a.name}${a.val?` (${fmt(a.val)})`:''}`).join('، ');
+  items.push({
+    d:`${r.h>=1.9?'باب/بلكونة':'شباك'} ${txt($('sec'))} — زجاج ${txt($('gl'))}`,
+    dt:`${r.q} × ${r.w} × ${r.h} = ${r.area.toFixed(2)} م²`+(accList?` — إكسسوارات: ${accList}`:''),
+    p:r.tot
+  });
+  saveItems();
+  toast(editMode.active?'✅ أضيف بند':'✅ أضيف للطلب');
+  $('w').value=$('h').value='';
+  accW=[];
+  renderAcc('accListW', accW, 'w');
+  calcW();
+};
+
+/* CALC KITCHEN */
+function calcK(){
+  const l=+$('kl').value||0;
+  const hs=[+$('h0').value||0,+$('h1').value||0,+$('h2').value||0];
+  const th=hs.reduce((a,b)=>a+b,0)/100;
+  const area=l*th, ca=+$('ca').value||0;
+  const accTotal = getAccTotal(accK);
+  const tot=area*+$('kt').value + ca*+$('ct').value + accTotal;
+  $('kInfo').textContent = area ? `${l} م × ${th.toFixed(2)} م = ${area.toFixed(2)} م²${accTotal?` + إكسسوارات ${fmt(accTotal)}`:''}` : 'أدخل الطول';
+  $('kTot').textContent = fmt(tot)+' جنيه';
+  return {l,th,area,ca,tot,accTotal,hs};
+}
+['kt','kl','ct','ca','h0','h1','h2'].forEach(i=>$(i).addEventListener('input',calcK));
+$('addK').onclick=()=>{
+  const r=calcK();
+  if(!r.area) return toast('⚠️ أدخل الطول أولاً');
+  const accList = accK.filter(a=>a.name || a.val).map(a=>`${a.name}${a.val?` (${fmt(a.val)})`:''}`).join('، ');
+  items.push({
+    d:`مطبخ ${txt($('kt'))}`+(+$('ct').value?` + سطح ${txt($('ct'))}`:''),
+    dt:`طول ${r.l} م × ارتفاع ${r.th.toFixed(2)} م = ${r.area.toFixed(2)} م²`+(r.ca?` — سطح ${r.ca} م²`:'')+(accList?` — إكسسوارات: ${accList}`:''),
+    p:r.tot
+  });
+  saveItems();
+  toast(editMode.active?'✅ أضيف بند':'✅ أضيف للطلب');
+  $('kl').value='';
+  accK=[];
+  renderAcc('accListK', accK, 'k');
+  calcK();
+};
+
+/* CART */
+function saveItems(){ store.set('mh_items',items); renderCart() }
+function itemsTot(){ return items.reduce((a,x)=>a+x.p,0) }
+function renderCart(){
+  $('cc').textContent = items.length ? items.length+' بند' : '';
+  $('cl2').innerHTML = items.length
+    ? items.map((x,i)=>`
+      <div class="ci">
+        <div><b>${esc(x.d)}</b><span>${esc(x.dt)}</span><em>${fmt(x.p)} جنيه</em></div>
+        <button data-i="${i}" title="حذف">✕</button>
+      </div>`).join('')
+    : '<div class="empty">لا توجد بنود بعد.<br>احسب شباك أو مطبخ ثم اضغط «أضف للطلب».</div>';
+  $('ct2').textContent = fmt(itemsTot())+' جنيه';
+  $('cl2').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    items.splice(+b.dataset.i,1);saveItems();toast('تم حذف البند');
+  });
+  updRem();
+}
+$('go').onclick=()=>show('invoice');
+
+function totals(){
+  const it=itemsTot(), tr=+$('tr').value||0, ds=+$('ds').value||0;
+  const tot=Math.max(0,it+tr-ds), ap=+$('ap').value||0;
+  return {it,tr,ds,tot,ap,rem:tot-ap};
+}
+function updRem(){ $('rm').value = fmt(totals().rem) }
+['tr','ds','ap'].forEach(i=>$(i).addEventListener('input',updRem));
+$('dt').value=todayStr();
+
+/* INVOICE HTML */
+function invHTML(v){
+  const status = v.rem<=0?['مدفوعة','st-paid']:v.ap>0?['دفع جزئي','st-part']:['غير مدفوعة','st-un'];
+  const pct = v.tot ? Math.min(100,Math.round(v.ap/v.tot*100)) : 0;
+  const logoHTML = company.logoImg
+    ? `<div class="logo"><img src="${company.logoImg}" alt="شعار"></div>`
+    : `<div class="logo">${esc(company.logo||'م')}</div>`;
+  return `
+  <div class="inv-top">
+    ${logoHTML}
+    <div>
+      <h1>${esc(company.name)}</h1>
+      <p>${esc(company.tag)}</p>
+      <p>📞 ${esc(company.phone)} — 📍 ${esc(company.address)}</p>
+    </div>
+    <div class="inv-no"><small>فاتورة رقم</small><b>${esc(v.no)}</b></div>
+  </div>
+  <div class="inv-body">
+    <div class="stamp ${status[1]}">${status[0]}</div>
+    <div class="meta">
+      <div><small>العميل</small><b>${esc(v.cn)}</b><br>${esc(v.cp||'')}</div>
+      <div><small>العنوان</small><b>${esc(v.ad||'—')}</b></div>
+      <div><small>التاريخ / التسليم المتوقع</small><b>${fd(v.date)}</b><br>${esc(v.del)}</div>
+    </div>
+    <table class="it">
+      <thead><tr><th style="width:40px">م</th><th>البيان</th><th>السعر</th></tr></thead>
+      <tbody>
+        ${v.items.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.d)}<small>${esc(x.dt)}</small></td><td class="n">${fmt(x.p)} جنيه</td></tr>`).join('')}
+        ${v.tr?`<tr><td>${v.items.length+1}</td><td>نقل وتركيب</td><td class="n">${fmt(v.tr)} جنيه</td></tr>`:''}
+      </tbody>
+    </table>
+    <div class="sum">
+      <div class="pay">
+        <b>حالة السداد: ${pct}%</b>
+        <div class="bar"><i style="width:${pct}%"></i></div>
+        <small>مدفوع ${fmt(v.ap)} — متبقي ${fmt(v.rem)} جنيه</small>
+      </div>
+      <div class="totals">
+        <div><span>إجمالي البنود</span><span>${fmt(v.it+v.tr)}</span></div>
+        ${v.ds?`<div><span>خصم</span><span>- ${fmt(v.ds)}</span></div>`:''}
+        <div><span>الدفعة المقدمة</span><span>${fmt(v.ap)}</span></div>
+        <div class="g"><span>المتبقي</span><span>${fmt(v.rem)} جنيه</span></div>
+      </div>
+    </div>
+    <div class="bot">
+      <div class="terms"><b>ملاحظات وشروط:</b><br>${esc(v.nt)}</div>
+      <div class="sigs"><div>مسؤول المبيعات</div><div>توقيع العميل</div></div>
+    </div>
+  </div>
+  <div class="inv-foot">${esc(company.footer)}</div>`;
+}
+
+/* CREATE INVOICE */
+$('mk').onclick=()=>{
+  const n=$('cn').value.trim();
+  if(!n) return toast('⚠️ أدخل اسم العميل');
+  if(!items.length) return toast('⚠️ أضف بنود للطلب أولاً');
+  const t=totals(), {seq,no}=nextNo();
+  const d=$('dt').value||todayStr();
+  const dl=new Date(d+'T00:00:00'); dl.setDate(dl.getDate()+(+$('dd').value||0));
+  const v={seq,no,cn:n,cp:$('cp').value,ad:$('ad').value,date:d,del:fdO(dl),items:items.slice(),...t,nt:$('nt').value||company.notes};
+  const h=store.get('mh_hist',[]); h.unshift(v);
+  store.set('mh_hist',h); store.set('mh_seq',seq);
+  $('invc').innerHTML=invHTML(v);
+  $('prev').style.display='block';
+  $('prev').scrollIntoView({behavior:'smooth',block:'start'});
+  refreshNo();stats();toast('✅ تم حفظ الفاتورة '+no);
+};
+
+/* EDIT MODE */
+function enterEdit(idx){
+  const h=store.get('mh_hist',[]);
+  const v=h[idx];
+  if(!v) return;
+  editMode.active=true; editMode.seq=v.seq;
+  editMode.original=JSON.parse(JSON.stringify(v));
+  editMode.originalItems=JSON.parse(JSON.stringify(items));
+  $('no').value=v.no; $('cn').value=v.cn||''; $('cp').value=v.cp||'';
+  $('ad').value=v.ad||''; $('dt').value=v.date||'';
+  const dd=(v.del&&v.date)?Math.round((new Date(v.del.split('/').reverse().join('-'))-new Date(v.date))/86400000):15;
+  $('dd').value=dd||0; $('tr').value=v.tr||0; $('ds').value=v.ds||0; $('ap').value=v.ap||0; $('nt').value=v.nt||'';
+  items=JSON.parse(JSON.stringify(v.items)); saveItems(); updRem();
+  $('editNo').textContent=v.no;
+  $('editBanner').classList.add('on');
+  $('invTitle').textContent='تعديل فاتورة — '+v.no;
+  $('mk').style.display='none';
+  $('invc').innerHTML=invHTML(v);
+  $('prev').style.display='block';
+  show('invoice');
+  window.scrollTo({top:0,behavior:'smooth'});
+  toast('✏️ وضع التعديل مفعّل');
+}
+
+function exitEdit(save){
+  if(!editMode.active) return;
+  if(save){
+    const h=store.get('mh_hist',[]);
+    const idx=h.findIndex(x=>x.seq===editMode.seq);
+    if(idx===-1){ toast('⚠️ لم يتم العثور على الفاتورة'); return; }
+    const n=$('cn').value.trim();
+    if(!n) return toast('⚠️ أدخل اسم العميل');
+    if(!items.length) return toast('⚠️ لا يمكن حفظ فاتورة بدون بنود');
+    const t=totals();
+    const d=$('dt').value||editMode.original.date;
+    const dl=new Date(d+'T00:00:00'); dl.setDate(dl.getDate()+(+$('dd').value||0));
+    const updated={...editMode.original,cn:n,cp:$('cp').value,ad:$('ad').value,date:d,del:fdO(dl),items:items.slice(),...t,nt:$('nt').value||company.notes,updatedAt:new Date().toISOString()};
+    h[idx]=updated; store.set('mh_hist',h);
+    $('invc').innerHTML=invHTML(updated);
+    toast('💾 تم حفظ التعديلات');
+    stats();renderHist();
+  }else{
+    items=editMode.originalItems; saveItems();
+    const h=store.get('mh_hist',[]);
+    const v=h.find(x=>x.seq===editMode.seq);
+    if(v){ $('invc').innerHTML=invHTML(v); }
+    toast('✖ تم إلغاء التعديل');
+  }
+  items=editMode.originalItems||[]; saveItems();
+  editMode={active:false,seq:null,original:null,originalItems:null};
+  $('editBanner').classList.remove('on');
+  $('invTitle').textContent='إنشاء فاتورة';
+  $('mk').style.display='';
+  $('prev').style.display='none';
+  ['cn','cp','ad','nt'].forEach(i=>$(i).value='');
+  ['tr','ds','ap'].forEach(i=>$(i).value=0);
+  $('dt').value=todayStr(); $('dd').value=15;
+  refreshNo(); updRem();
+}
+$('saveEdit').onclick=()=>exitEdit(true);
+$('cancelEdit').onclick=()=>{
+  if(!$('cancelEdit').dataset.c){
+    $('cancelEdit').dataset.c='1'; $('cancelEdit').textContent='تأكيد؟';
+    setTimeout(()=>{delete $('cancelEdit').dataset.c;$('cancelEdit').textContent='✖ إلغاء'},3000);
+    return;
+  }
+  delete $('cancelEdit').dataset.c; $('cancelEdit').textContent='✖ إلغاء';
+  exitEdit(false);
+};
+
+/* PRINT */
+$('pr').onclick=()=>window.print();
+let _z=null;
+window.addEventListener('beforeprint',()=>{
+  const e=$('invc');
+  if(!e||$('prev').style.display==='none')return;
+  _z=e.style.cssText;
+  e.style.cssText+=';zoom:1;width:194mm;max-width:none';
+  const maxH=(297-16)*96/25.4-8, h=e.getBoundingClientRect().height;
+  const z=h>maxH?maxH/h:1;
+  if(z<1) e.style.zoom=z.toFixed(3);
+  e.style.minHeight=(maxH/z)+'px';
+});
+window.addEventListener('afterprint',()=>{ if(_z!==null){$('invc').style.cssText=_z;_z=null;} });
+
+/* RESET */
+$('cl').onclick=()=>{
+  if(editMode.active){ exitEdit(false); return; }
+  if(items.length && !$('cl').dataset.s){
+    $('cl').dataset.s=1; $('cl').textContent='اضغط مرة أخرى للتأكيد';
+    setTimeout(()=>{delete $('cl').dataset.s;$('cl').textContent='🗑️ فاتورة جديدة'},3000);
+    return;
+  }
+  delete $('cl').dataset.s; $('cl').textContent='🗑️ فاتورة جديدة';
+  ['cn','cp','ad','nt'].forEach(i=>$(i).value='');
+  ['tr','ds','ap'].forEach(i=>$(i).value=0);
+  items=[];saveItems(); $('prev').style.display='none';
+  refreshNo();toast('فاتورة جديدة');
+};
+
+/* HISTORY */
+function st(x){ return x.rem<=0?['مدفوعة','b-paid']:x.ap>0?['جزئي','b-part']:['غير مدفوعة','b-un'] }
+function renderHist(){
+  const q=$('sq').value.trim().toLowerCase();
+  const h=store.get('mh_hist',[]).map((x,i)=>({x,i}))
+    .filter(({x})=>!q||(x.cn+x.no).toLowerCase().includes(q));
+  $('hl').innerHTML = h.length
+    ? h.map(({x,i})=>`
+      <div class="hist">
+        <span class="n" dir="ltr">${esc(x.no)}</span>
+        <span class="sp"><b>${esc(x.cn)}</b><br><small>${fd(x.date)}${x.updatedAt?' • تم التعديل':''}</small></span>
+        <b style="font-family:var(--font-num)">${fmt(x.tot)} جنيه</b>
+        <span class="badge ${st(x)[1]}">${st(x)[0]}</span>
+        <button class="btn sm" data-o="${i}">عرض</button>
+        <button class="btn gold sm" data-e="${i}">✏️ تعديل</button>
+        ${x.rem>0?`<button class="btn green sm" data-p="${i}">تم السداد</button>`:''}
+        <button class="btn red sm" data-d="${i}">حذف</button>
+      </div>`).join('')
+    : '<div class="empty">لا توجد فواتير مطابقة.</div>';
+  $('hl').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{
+    const v=store.get('mh_hist',[])[+b.dataset.o];
+    $('invc').innerHTML=invHTML(v); $('prev').style.display='block';
+    show('invoice'); $('prev').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  $('hl').querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>enterEdit(+b.dataset.e));
+  $('hl').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{
+    const a=store.get('mh_hist',[]), v=a[+b.dataset.p];
+    v.ap=v.tot; v.rem=0; store.set('mh_hist',a);
+    renderHist(); stats(); toast('تم تسجيل السداد');
+  });
+  $('hl').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{
+    if(b.dataset.c){
+      const a=store.get('mh_hist',[]); a.splice(+b.dataset.d,1);
+      store.set('mh_hist',a); renderHist(); stats(); toast('تم الحذف');
+    }else{
+      b.dataset.c=1; b.textContent='تأكيد؟';
+      setTimeout(()=>{b.dataset.c='';b.textContent='حذف'},2500);
+    }
+  });
+}
+$('sq').addEventListener('input',renderHist);
+
+function stats(){
+  const h=store.get('mh_hist',[]);
+  $('stN').textContent=h.length;
+  $('stT').textContent=fmt(h.reduce((a,x)=>a+x.tot,0));
+  $('stR').textContent=fmt(h.reduce((a,x)=>a+x.rem,0));
+}
+
+/* SETTINGS ACTIONS */
+$('logoFile').onchange=(e)=>{
+  const f = e.target.files[0];
+  if(!f) return;
+  if(f.size > 500*1024){ toast('⚠️ الصورة كبيرة — الحد 500KB'); return; }
+  const reader = new FileReader();
+  reader.onload=(ev)=>{ company.logoImg = ev.target.result; applyCompany(); toast('✅ تم تحميل الشعار'); };
+  reader.readAsDataURL(f);
+};
+$('logoRemove').onclick=()=>{ company.logoImg = null; applyCompany(); toast('🗑️ تم حذف الشعار'); };
+
+$('saveCompany').onclick=()=>{
+  company = {
+    ...company,
+    name:$('setName').value.trim()||'المبارك هاوس',
+    logo:$('setLogo').value.trim()||'م',
+    tag:$('setTag').value.trim(),
+    phone:$('setPhone').value.trim(),
+    address:$('setAddress').value.trim(),
+    footer:$('setFooter').value.trim()||'شكراً لثقتكم',
+    notes:$('setNotes').value.trim()||'ضمان سنة'
+  };
+  store.set('mh_company',company);
+  applyCompany();
+  toast('💾 تم حفظ بيانات الشركة');
+};
+
+$('savePrices').onclick=()=>{
+  ['pSecList','pGlList','pKtList','pCtList'].forEach(id=>{
+    const keyMap={pSecList:'sec',pGlList:'gl',pKtList:'kt',pCtList:'ct'};
+    const key=keyMap[id];
+    $(id).querySelectorAll('.price-item').forEach(row=>{
+      const i=+row.dataset.i;
+      prices[key][i].name = row.querySelector('[data-field="name"]').value.trim() || 'نوع';
+      prices[key][i].val = +row.querySelector('[data-field="val"]').value || 0;
+    });
+  });
+  store.set('mh_prices',prices);
+  rebuildSelects();
+  calcW(); calcK();
+  toast('💾 تم حفظ الأسعار');
+};
+
+$('resetPrices').onclick=()=>{
+  if(!$('resetPrices').dataset.c){
+    $('resetPrices').dataset.c='1'; $('resetPrices').textContent='تأكيد الاستعادة؟';
+    setTimeout(()=>{delete $('resetPrices').dataset.c;$('resetPrices').textContent='🔄 استعادة الافتراضي'},3000);
+    return;
+  }
+  delete $('resetPrices').dataset.c; $('resetPrices').textContent='🔄 استعادة الافتراضي';
+  prices=JSON.parse(JSON.stringify(DEFAULT_PRICES));
+  store.set('mh_prices',prices);
+  renderPriceSettings(); rebuildSelects(); calcW(); calcK();
+  toast('🔄 تم استعادة الأسعار الافتراضية');
+};
+
+$('saveSecurity').onclick=()=>{
+  const cur=$('curPwd').value;
+  const n1=$('newPwd').value;
+  const n2=$('newPwd2').value;
+  const pos=$('gearPos').value;
+  if(cur && cur!==security.pwd) return toast('⚠️ كلمة المرور الحالية غير صحيحة');
+  if(n1){
+    if(n1.length<3) return toast('⚠️ كلمة المرور قصيرة جداً');
+    if(n1!==n2) return toast('⚠️ كلمتا المرور غير متطابقتين');
+    security.pwd = n1;
+  }
+  security.gearPos = pos;
+  store.set('mh_security',security);
+  applyGearPos();
+  $('curPwd').value=''; $('newPwd').value=''; $('newPwd2').value='';
+  toast('💾 تم حفظ إعدادات الأمان');
+};
+
+/* TABS */
+function show(n){
+  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===n));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===n));
+  if(n==='invoice') refreshNo();
+  if(n==='history') renderHist();
+  if(n==='dashboard') renderDashboard();
+  if(n==='settings') applyCompany();
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.t));
+document.querySelectorAll('.settings-tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.settings-tabs button').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.settings-pane').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  $('set-'+b.dataset.s).classList.add('on');
+});
+
+/* INVOICE NO */
+function nextNo(){
+  const hist=store.get('mh_hist',[]);
+  const mx=hist.reduce((m,x)=>Math.max(m,x.seq||0),0);
+  const seq=Math.max(store.get('mh_seq',0),mx)+1;
+  return {seq,no:'INV-'+new Date().getFullYear()+'-'+String(seq).padStart(4,'0')};
+}
+function refreshNo(){
+  if(editMode.active){ $('no').value = editMode.original.no; }
+  else { $('no').value = nextNo().no; }
+}
+
+/* INIT */
+applyCompany();
+applyGearPos();
+rebuildSelects();
+renderPriceSettings();
+renderAcc('accListW', accW, 'w');
+renderAcc('accListK', accK, 'k');
+renderCart();
+stats();
+refreshNo();
+calcW();
+calcK();
+renderDashboard();
+</script>
+<script type="module">
+import { initializeApp, deleteApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, sendPasswordResetEmail } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import { getFirestore, doc, getDoc, getDocs, setDoc, deleteDoc, collection, writeBatch, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+
+/* ════════════════════════════════════════════════════════════
+   ⚙️ إعدادات Firebase — استبدل القيم التالية بإعدادات مشروعك
+   (Firebase Console ← Project settings ← Your apps ← firebaseConfig)
+   ════════════════════════════════════════════════════════════ */
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT_ID.appspot.com",
+  messagingSenderId: "000000000000",
+  appId: "1:000000000000:web:xxxxxxxxxxxxxxxx"
+};
+
+
+window.__cloudOk = true;
+document.getElementById('cloud-hide')?.remove();
+
+const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
+const K = { company: 'mh_company', prices: 'mh_prices', hist: 'mh_hist' };
+const LOCAL_KEYS = ['mh_company', 'mh_prices', 'mh_hist', 'mh_items', 'mh_seq'];
+const rawSet = Storage.prototype.setItem;
+const LS = { get: k => localStorage.getItem(k), set: (k, v) => rawSet.call(localStorage, k, v) };
+let me = null, known = {}, settingUp = false, started = false;
+let busyPush = 0, failed = false, mode = 'login', pendingMsg = '';
+const timers = {};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function toast(m) {
+  const t = $('toast'); if (!t) return;
+  t.textContent = m; t.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 3000);
+}
+function errMsg(e) {
+  const c = (e && e.code) || '';
+  const map = {
+    'auth/invalid-credential': 'البريد الإلكتروني أو كلمة المرور غير صحيحة',
+    'auth/wrong-password': 'كلمة المرور غير صحيحة',
+    'auth/user-not-found': 'لا يوجد حساب بهذا البريد',
+    'auth/invalid-email': 'صيغة البريد الإلكتروني غير صحيحة',
+    'auth/too-many-requests': 'محاولات كثيرة، حاول لاحقاً',
+    'auth/email-already-in-use': 'هذا البريد مسجّل بالفعل',
+    'auth/weak-password': 'كلمة المرور ضعيفة (6 أحرف على الأقل)',
+    'auth/network-request-failed': 'تعذّر الاتصال بالإنترنت',
+    'auth/unauthorized-domain': 'هذا النطاق غير مضاف في Firebase ← Authentication ← Settings ← Authorized domains',
+    'auth/operation-not-allowed': 'فعّل Email/Password من Firebase ← Authentication ← Sign-in method',
+    'auth/configuration-not-found': 'فعّل خدمة Authentication في مشروع Firebase أولاً',
+    'unavailable': 'تعذّر الوصول لقاعدة البيانات — تأكد من إنشاء Firestore ومن الإنترنت',
+    'not-found': 'قاعدة بيانات Firestore غير موجودة — أنشئها من Firebase Console',
+    'permission-denied': 'ليس لديك صلاحية — تأكد من نشر ملف firestore.rules'
+  };
+  if (c.startsWith('auth/api-key-not-valid')) return 'مفتاح Firebase (apiKey) غير صحيح — راجع firebaseConfig داخل index.html';
+  return map[c] || (e && e.message) || 'حدث خطأ غير متوقع';
+}
+
+/* ---------- Styles + Login UI ---------- */
+const style = document.createElement('style');
+style.textContent = `
+#cloud-login{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#0b1220,#111c2e 60%,#1a2740);direction:rtl;font-family:var(--font,'Cairo',sans-serif)}
+.lc-box{background:#fff;border-radius:16px;padding:32px 28px;width:100%;max-width:400px;box-shadow:0 14px 40px rgba(0,0,0,.4);position:relative;overflow:hidden;text-align:center}
+.lc-box::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.lc-ico{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal-2));display:grid;place-items:center;font-size:28px}
+.lc-box h3{font-size:20px;font-weight:800;margin-bottom:4px}
+.lc-box p{font-size:13px;color:var(--slate-500);margin-bottom:18px}
+.lc-box .f{text-align:right;margin-bottom:12px}
+.lc-box input{direction:ltr;text-align:left}
+.lc-err{color:var(--red);font-size:12.5px;font-weight:700;min-height:20px;margin:6px 0}
+.lc-link{background:none;border:0;color:var(--teal);font-family:inherit;font-weight:700;font-size:12.5px;cursor:pointer;margin-top:12px;display:block;width:100%}
+.lc-link:hover{text-decoration:underline}
+.cloud-user{display:flex;align-items:center;gap:10px;font-size:12px;margin-right:12px}
+.cloud-user span{opacity:.8;direction:ltr;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.role-employee .tab[data-t="settings"],body.role-employee #gearBtn,body.role-employee [data-d]{display:none!important}
+.settings-tabs button[data-s="security"],#set-security{display:none!important}
+@media(max-width:768px){.cloud-user span{display:none}}
+`;
+document.head.appendChild(style);
+
+const ov = document.createElement('div');
+ov.id = 'cloud-login';
+ov.innerHTML = `
+<div class="lc-box">
+  <div class="lc-ico">🔐</div>
+  <h3 id="lcTitle">تسجيل الدخول</h3>
+  <p id="lcSub">المبارك هاوس — نظام الفواتير</p>
+  <form id="lcForm" novalidate>
+    <div class="f"><label>البريد الإلكتروني</label><input type="email" id="lcEmail" autocomplete="username" placeholder="name@example.com"></div>
+    <div class="f"><label>كلمة المرور</label><input type="password" id="lcPass" autocomplete="current-password"></div>
+    <div class="f" id="lcPass2Wrap" style="display:none"><label>تأكيد كلمة المرور</label><input type="password" id="lcPass2" autocomplete="new-password"></div>
+    <div class="lc-err" id="lcErr"></div>
+    <button class="btn lg" id="lcBtn" type="submit" style="width:100%">دخول</button>
+  </form>
+  <button class="lc-link" id="lcForgot" type="button">نسيت كلمة المرور؟</button>
+  <button class="lc-link" id="lcSetup" type="button" style="display:none">أول استخدام؟ إنشاء حساب المدير</button>
+</div>`;
+document.body.appendChild(ov);
+
+function busy(on, msg) {
+  $('lcBtn').disabled = on;
+  $('lcBtn').textContent = on ? (msg || 'جاري التحقق…') : (mode === 'setup' ? 'إنشاء حساب المدير' : 'دخول');
+}
+function setErr(m) { $('lcErr').textContent = m || ''; }
+function showLogin(msg) {
+  ov.style.display = 'flex';
+  if (msg !== undefined && msg !== '') pendingMsg = msg;
+  if (pendingMsg) { setErr(pendingMsg); pendingMsg = ''; }
+  busy(false);
+}
+function setMode(m) {
+  mode = m;
+  const s = m === 'setup';
+  $('lcTitle').textContent = s ? 'إنشاء حساب المدير' : 'تسجيل الدخول';
+  $('lcSub').textContent = s ? 'هذا الحساب سيكون المدير الوحيد القادر على إضافة الموظفين' : 'المبارك هاوس — نظام الفواتير';
+  $('lcPass2Wrap').style.display = s ? '' : 'none';
+  $('lcSetup').textContent = s ? '← رجوع لتسجيل الدخول' : 'أول استخدام؟ إنشاء حساب المدير';
+  $('lcPass').autocomplete = s ? 'new-password' : 'current-password';
+  setErr(''); busy(false);
+}
+$('lcSetup').onclick = () => setMode(mode === 'setup' ? 'login' : 'setup');
+$('lcForgot').onclick = async () => {
+  const em = $('lcEmail').value.trim();
+  if (!em) return setErr('اكتب بريدك الإلكتروني أولاً ثم اضغط «نسيت كلمة المرور»');
+  try { await sendPasswordResetEmail(auth, em); setErr('✅ تم إرسال رابط إعادة التعيين إلى بريدك'); }
+  catch (e) { setErr(errMsg(e)); }
+};
+getDoc(doc(db, 'meta', 'setup')).then(s => { if (!s.exists()) $('lcSetup').style.display = 'block'; }).catch(() => {});
+
+if (/YOUR_|xxxx/.test(firebaseConfig.apiKey + firebaseConfig.projectId + firebaseConfig.appId)) {
+  setErr('⚠️ لم يتم ضبط firebaseConfig داخل index.html بعد — الصق إعدادات مشروعك فيه'); $('lcBtn').disabled = true;
+  busy = () => {};
+}
+$('lcForm').onsubmit = async e => {
+  e.preventDefault(); setErr('');
+  const em = $('lcEmail').value.trim(), pw = $('lcPass').value;
+  if (!em || !pw) return setErr('أدخل البريد الإلكتروني وكلمة المرور');
+  busy(true);
+  try {
+    if (mode === 'setup') {
+      if (pw.length < 6) throw { code: 'auth/weak-password' };
+      if (pw !== $('lcPass2').value) throw { message: 'كلمتا المرور غير متطابقتين' };
+      settingUp = true;
+      const cred = await createUserWithEmailAndPassword(auth, em, pw);
+      const b = writeBatch(db);
+      b.set(doc(db, 'users', cred.user.uid), { email: em.toLowerCase(), role: 'admin', active: true, createdAt: serverTimestamp() });
+      b.set(doc(db, 'meta', 'setup'), { uid: cred.user.uid, at: serverTimestamp() });
+      await b.commit();
+      settingUp = false;
+      me = { uid: cred.user.uid, email: em.toLowerCase(), role: 'admin' };
+      await start();
+    } else {
+      await signInWithEmailAndPassword(auth, em, pw);
+    }
+  } catch (x) {
+    if (settingUp) { settingUp = false; await signOut(auth).catch(() => {}); }
+    setErr(errMsg(x)); busy(false);
+  }
+};
+
+/* ---------- Sync (localStorage <-> Firestore) ---------- */
+Storage.prototype.setItem = function (k, v) {
+  rawSet.call(this, k, v);
+  if (this === localStorage && me && Object.values(K).includes(k)) {
+    clearTimeout(timers[k]);
+    timers[k] = setTimeout(() => { delete timers[k]; push(k); }, 400);
+  }
+};
+
+async function push(k) {
+  if (!me) return;
+  busyPush++;
+  try {
+    const raw = LS.get(k);
+    if (raw == null) return;
+    if (k === K.hist) {
+      const arr = JSON.parse(raw), seen = new Set();
+      let renum = false;
+      for (const x of arr) {
+        if (!x || x.seq == null) continue;
+        if (known[x.seq] === undefined) {
+          let ref = doc(db, 'invoices', String(x.seq));
+          while ((await getDoc(ref)).exists()) {            // تفادي تكرار رقم الفاتورة بين جهازين
+            x.seq = Math.max(0, ...Object.keys(known).map(Number), x.seq) + 1;
+            x.no = String(x.no).replace(/\d+$/, String(x.seq).padStart(4, '0'));
+            ref = doc(db, 'invoices', String(x.seq)); renum = true;
+          }
+        }
+        seen.add(String(x.seq));
+        const s = JSON.stringify(x);
+        if (known[x.seq] !== s) {
+          await setDoc(doc(db, 'invoices', String(x.seq)), { json: s, seq: +x.seq, by: me.email, updatedAt: serverTimestamp() });
+          known[x.seq] = s;
+        }
+      }
+      if (renum) { LS.set(k, JSON.stringify(arr)); toast('ℹ️ تم تعديل رقم الفاتورة لتفادي التكرار — راجع السجل'); }
+      if (me.role === 'admin')
+        for (const s of Object.keys(known)) if (!seen.has(s)) { await deleteDoc(doc(db, 'invoices', s)); delete known[s]; }
+    } else if (me.role === 'admin') {
+      await setDoc(doc(db, 'settings', k === K.company ? 'company' : 'prices'), { json: raw, by: me.email, updatedAt: serverTimestamp() });
+    }
+    failed = false;
+  } catch (e) { failed = true; toast('⚠️ تعذّرت المزامنة مع السحابة: ' + errMsg(e)); }
+  finally { busyPush--; }
+}
+
+async function pull() {
+  const [c, p, inv] = await Promise.all([getDoc(doc(db, 'settings', 'company')), getDoc(doc(db, 'settings', 'prices')), getDocs(collection(db, 'invoices'))]);
+  const out = {}, list = []; known = {};
+  if (c.exists()) out[K.company] = c.data().json;
+  if (p.exists()) out[K.prices] = p.data().json;
+  inv.forEach(d => { const j = d.data().json; known[d.data().seq] = j; list.push(JSON.parse(j)); });
+  list.sort((a, b) => b.seq - a.seq);
+  return { out, list, empty: { company: !c.exists(), prices: !p.exists(), hist: inv.empty } };
+}
+function applyData(r, skip = new Set()) {
+  let ch = false;
+  for (const [k, v] of Object.entries(r.out)) if (!skip.has(k) && LS.get(k) !== v) { LS.set(k, v); ch = true; }
+  const h = JSON.stringify(r.list);
+  if (!skip.has(K.hist) && LS.get(K.hist) !== h && (r.list.length || LS.get(K.hist))) { LS.set(K.hist, h); ch = true; }
+  const mx = r.list.reduce((m, x) => Math.max(m, +x.seq || 0), 0);
+  if (LS.get('mh_seq') !== String(mx)) LS.set('mh_seq', String(mx));
+  return ch;
+}
+async function refresh() {
+  if (!me || document.hidden || busyPush || failed || Object.keys(timers).length) return;
+  try { if (applyData(await pull())) document.querySelector('.tab.on')?.click(); } catch (e) {}
+}
+
+async function start() {
+  busy(true, 'جاري تحميل البيانات…');
+  const r = await pull(), skip = new Set();
+  if (me.role === 'admin') {          // ترحيل البيانات المحلية القديمة للسحابة (أول مرة فقط)
+    if (r.empty.company && LS.get(K.company)) { await push(K.company); skip.add(K.company); }
+    if (r.empty.prices && LS.get(K.prices)) { await push(K.prices); skip.add(K.prices); }
+    if (r.empty.hist) { try { if (JSON.parse(LS.get(K.hist) || '[]').length) { await push(K.hist); skip.add(K.hist); } } catch (e) {} }
+  }
+  if (applyData(r, skip) && !sessionStorage.getItem('mh_rl')) { sessionStorage.setItem('mh_rl', '1'); location.reload(); return; }
+  sessionStorage.removeItem('mh_rl');
+  ready();
+}
+
+/* ---------- After login ---------- */
+function ready() {
+  if (started) return; started = true;
+  ov.style.display = 'none';
+  const admin = me.role === 'admin';
+  document.body.classList.add('cloud-ready', admin ? 'role-admin' : 'role-employee');
+  const chip = document.createElement('div');
+  chip.className = 'cloud-user';
+  chip.innerHTML = `<span>${esc(me.email)}</span><button class="btn gray xs" type="button">🚪 خروج</button>`;
+  chip.querySelector('button').onclick = logout;
+  document.querySelector('header').appendChild(chip);
+  const gear = $('gearBtn');
+  if (admin) gear.onclick = () => { document.querySelector('.tab[data-t="settings"]').click(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  else gear.style.display = 'none';
+  if (admin) { initStaff(); initReset(); }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+  setInterval(refresh, 60000);
+}
+async function logout() {
+  LOCAL_KEYS.forEach(k => localStorage.removeItem(k));
+  sessionStorage.removeItem('mh_rl');
+  await signOut(auth).catch(() => {});
+  location.reload();
+}
+
+/* ---------- Staff management (admin) ---------- */
+function initStaff() {
+  const tabs = document.querySelector('.settings-tabs');
+  const btn = document.createElement('button'); btn.dataset.s = 'staff'; btn.textContent = '👥 الموظفين';
+  tabs.appendChild(btn);
+  const pane = document.createElement('div'); pane.className = 'settings-pane'; pane.id = 'set-staff';
+  pane.innerHTML = `
+    <div class="settings-info">أضف حسابات الموظفين (بريد + كلمة مرور مؤقتة). الموظف يستطيع إنشاء الفواتير وتعديلها، لكن لا يرى الإعدادات ولا يحذف الفواتير. يمكنك إيقاف أي حساب في أي وقت.</div>
+    <div class="grid">
+      <div class="f"><label>البريد الإلكتروني</label><input type="email" id="stEmail" dir="ltr" autocomplete="off"></div>
+      <div class="f"><label>كلمة مرور مؤقتة (6 أحرف+)</label><input type="text" id="stPass" dir="ltr" autocomplete="off"></div>
+      <div class="f"><label>الصلاحية</label><select id="stRole"><option value="employee">موظف</option><option value="admin">مدير</option></select></div>
+    </div>
+    <button class="btn lg" id="stAdd" type="button">➕ إضافة موظف</button>
+    <h3 style="margin-top:24px">الحسابات</h3><div id="stList"></div>`;
+  $('settings').appendChild(pane);
+  btn.onclick = () => {
+    document.querySelectorAll('.settings-tabs button').forEach(x => x.classList.remove('on'));
+    document.querySelectorAll('.settings-pane').forEach(x => x.classList.remove('on'));
+    btn.classList.add('on'); pane.classList.add('on'); loadStaff();
+  };
+  $('stAdd').onclick = addStaff;
+  $('stList').onclick = async e => {
+    const b = e.target.closest('button[data-act]'); if (!b) return;
+    const { act, uid, email, active, role } = b.dataset;
+    try {
+      if (act === 'toggle') await setDoc(doc(db, 'users', uid), { active: active !== 'true' }, { merge: true });
+      if (act === 'role') await setDoc(doc(db, 'users', uid), { role: role === 'admin' ? 'employee' : 'admin' }, { merge: true });
+      if (act === 'reset') { await sendPasswordResetEmail(auth, email); return toast('✅ أُرسل رابط إعادة تعيين كلمة المرور'); }
+      toast('✅ تم التحديث'); loadStaff();
+    } catch (x) { toast('⚠️ ' + errMsg(x)); }
+  };
+}
+async function loadStaff() {
+  const el = $('stList'); el.innerHTML = '<div class="empty">جاري التحميل…</div>';
+  try {
+    const s = await getDocs(collection(db, 'users'));
+    el.innerHTML = s.docs.map(d => d.data() && { id: d.id, ...d.data() }).sort((a, b) => a.email.localeCompare(b.email)).map(u => {
+      const self = u.id === me.uid;
+      return `<div class="hist">
+        <span class="sp"><b dir="ltr">${esc(u.email)}</b>${self ? ' (أنت)' : ''}<br><small>${u.role === 'admin' ? 'مدير' : 'موظف'}</small></span>
+        <span class="badge ${u.active ? 'b-paid' : 'b-un'}">${u.active ? 'نشط' : 'موقوف'}</span>
+        <button class="btn sm gray" data-act="reset" data-email="${esc(u.email)}" type="button">🔑 إعادة تعيين كلمة المرور</button>
+        ${self ? '' : `<button class="btn sm gold" data-act="role" data-uid="${u.id}" data-role="${u.role}" type="button">تغيير الصلاحية</button>
+        <button class="btn sm ${u.active ? 'red' : 'green'}" data-act="toggle" data-uid="${u.id}" data-active="${u.active}" type="button">${u.active ? 'إيقاف' : 'تفعيل'}</button>`}
+      </div>`;
+    }).join('') || '<div class="empty">لا توجد حسابات.</div>';
+  } catch (e) { el.innerHTML = `<div class="empty">${esc(errMsg(e))}</div>`; }
+}
+async function addStaff() {
+  const email = $('stEmail').value.trim().toLowerCase(), pw = $('stPass').value, role = $('stRole').value;
+  if (!/^\S+@\S+\.\S+$/.test(email)) return toast('⚠️ بريد إلكتروني غير صحيح');
+  if (pw.length < 6) return toast('⚠️ كلمة المرور 6 أحرف على الأقل');
+  const b = $('stAdd'); b.disabled = true;
+  const sec = initializeApp(firebaseConfig, 'sec-' + Date.now());   // تطبيق ثانوي حتى لا يخرج المدير من حسابه
+  try {
+    const cred = await createUserWithEmailAndPassword(getAuth(sec), email, pw);
+    await setDoc(doc(db, 'users', cred.user.uid), { email, role, active: true, createdAt: serverTimestamp(), createdBy: me.email });
+    await signOut(getAuth(sec));
+    $('stEmail').value = ''; $('stPass').value = '';
+    toast('✅ تمت إضافة الحساب — سلّم البريد وكلمة المرور للموظف'); loadStaff();
+  } catch (e) { toast('⚠️ ' + errMsg(e)); }
+  finally { b.disabled = false; deleteApp(sec).catch(() => {}); }
+}
+
+/* ---------- Reset test data (admin) ---------- */
+function initReset() {
+  const tabs = document.querySelector('.settings-tabs');
+  const btn = document.createElement('button'); btn.dataset.s = 'reset'; btn.textContent = '🧹 تصفير البيانات';
+  tabs.appendChild(btn);
+  const pane = document.createElement('div'); pane.className = 'settings-pane'; pane.id = 'set-reset';
+  pane.innerHTML = `
+    <div class="settings-info" style="background:#fef2f2;border-color:#fecaca;color:#991b1b">⚠️ هذا الإجراء <b>نهائي ولا يمكن التراجع عنه</b>. استخدمه لحذف الفواتير التجريبية قبل بدء التشغيل الفعلي. سيتم حذف كل الفواتير من السحابة لجميع الأجهزة، وتصفير الطلب الحالي، وإعادة ترقيم الفواتير من INV-…-0001.</div>
+    <div class="price-group">
+      <h4><span>عدد الفواتير الحالية: <b id="rsCount">—</b></span></h4>
+      <label style="display:flex;gap:10px;align-items:center;font-weight:700;font-size:13px;margin-bottom:14px;cursor:pointer">
+        <input type="checkbox" id="rsSettings" style="width:auto"> إعادة بيانات الشركة والأسعار إلى الوضع الافتراضي أيضاً
+      </label>
+      <div class="f"><label>للتأكيد اكتب كلمة: <b>تصفير</b></label><input id="rsWord" autocomplete="off" placeholder="تصفير"></div>
+    </div>
+    <button class="btn red lg" id="rsGo" type="button" disabled>🧹 تصفير الآن</button>`;
+  $('settings').appendChild(pane);
+  btn.onclick = () => {
+    document.querySelectorAll('.settings-tabs button').forEach(x => x.classList.remove('on'));
+    document.querySelectorAll('.settings-pane').forEach(x => x.classList.remove('on'));
+    btn.classList.add('on'); pane.classList.add('on');
+    $('rsCount').textContent = Object.keys(known).length;
+    $('rsWord').value = ''; $('rsGo').disabled = true;
+  };
+  $('rsWord').oninput = () => { $('rsGo').disabled = $('rsWord').value.trim() !== 'تصفير'; };
+  $('rsGo').onclick = doReset;
+}
+async function doReset() {
+  if (!me || me.role !== 'admin') return;
+  const go = $('rsGo'); go.disabled = true; go.textContent = 'جاري التصفير…';
+  try {
+    Object.keys(timers).forEach(k => { clearTimeout(timers[k]); delete timers[k]; });
+    const docs = (await getDocs(collection(db, 'invoices'))).docs;
+    for (let i = 0; i < docs.length; i += 400) {
+      const b = writeBatch(db);
+      docs.slice(i, i + 400).forEach(d => b.delete(d.ref));
+      await b.commit();
+    }
+    known = {};
+    if ($('rsSettings').checked) {
+      await deleteDoc(doc(db, 'settings', 'company'));
+      await deleteDoc(doc(db, 'settings', 'prices'));
+      localStorage.removeItem(K.company); localStorage.removeItem(K.prices);
+    }
+    LS.set(K.hist, '[]'); LS.set('mh_items', '[]'); LS.set('mh_seq', '0');
+    failed = false; sessionStorage.removeItem('mh_rl');
+    toast('✅ تم التصفير بنجاح');
+    setTimeout(() => location.reload(), 700);
+  } catch (e) {
+    toast('⚠️ ' + errMsg(e));
+    go.textContent = '🧹 تصفير الآن'; go.disabled = false;
+  }
+}
+
+/* ---------- Auth state ---------- */
+onAuthStateChanged(auth, async u => {
+  if (settingUp) return;
+  if (!u) { me = null; showLogin(); return; }
+  try {
+    const s = await getDoc(doc(db, 'users', u.uid));
+    if (!s.exists() || s.data().active !== true) {
+      pendingMsg = 'هذا الحساب غير مفعّل — تواصل مع المدير';
+      await signOut(auth); return;
+    }
+    me = { uid: u.uid, email: u.email, role: s.data().role === 'admin' ? 'admin' : 'employee' };
+    await start();
+  } catch (e) { pendingMsg = errMsg(e); await signOut(auth).catch(() => {}); showLogin(); }
+});
+
+</script>
+</body>
+</html>
