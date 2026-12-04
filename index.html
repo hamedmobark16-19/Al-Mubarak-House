@@ -3,7 +3,6 @@
 <head>
 <style id="cloud-hide">body{visibility:hidden}</style>
 <script>
-/* حارس التحميل: يمنع الصفحة البيضاء ويعرض سبب المشكلة */
 (function(){
   var shown=false;
   function fail(reason){
@@ -13,14 +12,14 @@
       var d=document.createElement('div');
       d.dir='rtl';
       d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#0b1220;color:#fff;display:flex;align-items:center;justify-content:center;padding:20px;font-family:Cairo,system-ui,sans-serif;line-height:1.9';
-      d.innerHTML='<div style="max-width:520px;background:#fff;color:#0b1220;border-radius:16px;padding:28px"><h2 style="margin:0 0 10px;font-size:20px">⚠️ تعذّر تشغيل نظام الدخول</h2><p style="margin:0 0 12px;color:#b83434;font-weight:700">'+reason+'</p><ul style="margin:0 0 16px;padding-right:20px;font-size:14px"><li>افتح الموقع من رابط GitHub Pages (https) وليس بالضغط المزدوج على الملف.</li><li>تأكد أنك لصقت إعدادات <b>firebaseConfig</b> الصحيحة داخل <b>index.html</b>.</li><li>تأكد من اتصال الإنترنت وأن موقع gstatic.com غير محجوب.</li><li>للتجربة محلياً: <code dir="ltr">python -m http.server</code> داخل مجلد public ثم افتح localhost:8000</li></ul><button onclick="location.reload()" style="padding:10px 22px;border:0;border-radius:9px;background:#0e8a8c;color:#fff;font-weight:700;font-family:inherit;cursor:pointer">إعادة المحاولة</button></div>';
+      d.innerHTML='<div style="max-width:520px;background:#fff;color:#0b1220;border-radius:16px;padding:24px"><h2 style="margin:0 0 10px;font-size:18px">⚠️ تعذّر تشغيل نظام الدخول</h2><p style="margin:0 0 12px;color:#b83434;font-weight:700">'+reason+'</p><ul style="margin:0 0 16px;padding-right:20px;font-size:13px"><li>افتح الموقع من رابط GitHub Pages (https) وليس بالضغط المزدوج.</li><li>تأكد من صحة <b>firebaseConfig</b> داخل index.html.</li><li>تأكد من اتصال الإنترنت وفتح gstatic.com.</li></ul><button onclick="location.reload()" style="padding:10px 22px;border:0;border-radius:9px;background:#0e8a8c;color:#fff;font-weight:700;font-family:inherit;cursor:pointer">إعادة المحاولة</button></div>';
       document.body.appendChild(d);
     }
     if(document.body)draw(); else document.addEventListener('DOMContentLoaded',draw);
   }
-  if(location.protocol==='file:'){ fail('الصفحة مفتوحة من ملف محلي (file://) والمتصفح يمنع تشغيل الوحدات بهذه الطريقة.'); return; }
+  if(location.protocol==='file:'){ fail('الصفحة مفتوحة من ملف محلي (file://).'); return; }
   window.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&t.type==='module')fail('فشل تحميل مكتبات Firebase.');},true);
-  setTimeout(function(){fail('انتهت مهلة التحميل (8 ثوانٍ) دون استجابة من نظام الدخول.');},8000);
+  setTimeout(function(){fail('انتهت مهلة التحميل (8 ثوانٍ).');},8000);
 })();
 </script>
 <meta charset="UTF-8">
@@ -62,55 +61,6 @@ body::before{
     radial-gradient(ellipse 70% 60% at 100% 100%,rgba(201,150,43,.07),transparent 50%);
 }
 .app{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:1fr 360px;gap:22px;align-items:start;position:relative;z-index:1}
-
-/* FLOATING GEAR */
-.gear-btn{
-  position:fixed;top:24px;left:24px;z-index:500;
-  width:52px;height:52px;border-radius:50%;
-  background:linear-gradient(135deg,var(--ink),var(--ink-2));
-  border:2px solid var(--gold);cursor:pointer;
-  display:grid;place-items:center;font-size:22px;color:var(--gold-3);
-  box-shadow:0 8px 24px rgba(11,18,32,.35),0 0 0 4px rgba(201,150,43,.1);
-  transition:all var(--dur) var(--ease);
-}
-.gear-btn:hover{transform:rotate(90deg) scale(1.1);box-shadow:0 12px 32px rgba(11,18,32,.45),0 0 0 6px rgba(201,150,43,.2)}
-.gear-btn.bottom{top:auto;bottom:24px}
-.gear-btn::after{
-  content:"";position:absolute;inset:-4px;border-radius:50%;
-  border:2px dashed rgba(201,150,43,.3);animation:spin 12s linear infinite;
-}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-/* PASSWORD MODAL */
-.pwd-overlay{
-  position:fixed;inset:0;background:rgba(11,18,32,.75);backdrop-filter:blur(6px);
-  z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;
-}
-.pwd-overlay.on{display:flex;animation:fadeIn .25s var(--ease-out)}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.pwd-box{
-  background:var(--surface);border-radius:var(--r-lg);padding:32px 28px;
-  max-width:380px;width:100%;box-shadow:var(--sh-lg);
-  text-align:center;position:relative;overflow:hidden;
-}
-.pwd-box::before{
-  content:"";position:absolute;top:0;left:0;right:0;height:5px;
-  background:linear-gradient(90deg,var(--teal),var(--gold));
-}
-.pwd-box .ico{
-  width:64px;height:64px;margin:0 auto 16px;border-radius:50%;
-  background:linear-gradient(135deg,var(--teal),var(--teal-2));
-  display:grid;place-items:center;font-size:28px;
-  box-shadow:0 8px 24px rgba(14,138,140,.35);
-}
-.pwd-box h3{font-size:19px;font-weight:800;margin-bottom:6px;color:var(--ink)}
-.pwd-box p{font-size:13px;color:var(--slate-500);margin-bottom:20px;line-height:1.6}
-.pwd-box input{
-  text-align:center;font-size:20px;letter-spacing:6px;padding:14px;
-  font-family:var(--font-num);font-weight:800;
-}
-.pwd-box .err{color:var(--red);font-size:12.5px;font-weight:700;margin-top:10px;min-height:18px}
-.pwd-box .btn-row{display:flex;gap:10px;margin-top:16px}
 
 /* EDIT BANNER */
 .edit-banner{
@@ -427,7 +377,7 @@ input[type="number"]{font-family:var(--font-num);font-weight:700}
 .price-group{margin-bottom:22px;background:var(--slate-50);border-radius:var(--r-md);padding:16px 18px;border:1px solid var(--slate-200)}
 .price-group h4{font-size:14px;font-weight:800;color:var(--ink);margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
 .price-group h4 span{flex:1;display:flex;align-items:center;gap:6px}
-.price-item{display:grid;grid-template-columns:1fr 130px auto;gap:10px;align-items:center;padding:10px 12px;background:#fff;border-radius:var(--r-sm);margin-bottom:8px;border:1.5px solid var(--slate-200);transition:all var(--dur) var(--ease)}
+.price-item{display:grid;grid-template-columns:1fr 130px auto;gap:10px;align-items:center;padding:10px 12px;background:#fff;border-radius:var(--r-sm);margin-bottom:8px;border:1.5px solid var(--slate-200);transition:all var(--dur) var(--ease);position:relative}
 .price-item:hover{border-color:var(--teal);box-shadow:var(--sh-sm)}
 .price-item input{padding:8px 10px;font-size:13px}
 .price-item input[type="number"]{text-align:left;font-family:var(--font-num)}
@@ -435,43 +385,185 @@ input[type="number"]{font-family:var(--font-num);font-weight:700}
 .price-item .del-btn:hover{background:var(--red);color:#fff;transform:scale(1.1)}
 .price-item.new-item{animation:pop .3s var(--ease-out);border-color:var(--gold);background:#fffef7}
 
-/* RESPONSIVE */
+/* MOBILE CART FAB */
+.mobile-cart-fab{
+  display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);
+  z-index:400;padding:12px 22px;
+  background:linear-gradient(135deg,var(--teal),var(--teal-2));
+  color:#fff;border:0;border-radius:50px;
+  font-family:var(--font);font-weight:800;font-size:14px;cursor:pointer;
+  box-shadow:0 8px 24px rgba(14,138,140,.5),0 0 0 4px rgba(14,138,140,.15);
+  align-items:center;gap:10px;animation:slideUpFab .3s var(--ease-out);
+}
+.mobile-cart-fab .cnt{
+  background:rgba(255,255,255,.25);padding:2px 10px;border-radius:20px;font-size:12px;font-weight:900;
+}
+.mobile-cart-fab .tot-num{font-family:var(--font-num);font-weight:900;font-size:15px}
+@keyframes slideUpFab{from{transform:translateX(-50%) translateY(100px);opacity:0}to{transform:translateX(-50%) translateY(0);opacity:1}}
+
+/* ============ RESPONSIVE / MOBILE ============ */
 @media(max-width:1024px){
   .app{grid-template-columns:1fr}
   .cart{position:static}
-  .stats>div{padding:0 16px;min-width:90px}
-  .stats b{font-size:18px}
 }
+
 @media(max-width:768px){
-  body{padding:12px}
-  header{padding:16px 18px;gap:12px}
-  header h1{font-size:19px}
-  .logo{width:46px;height:46px;font-size:23px}
+  /* prevent iOS zoom + touch targets */
+  input,select,textarea{font-size:16px !important;min-height:44px}
+  .btn{min-height:44px;padding:11px 20px}
+  .btn.sm{min-height:38px;padding:9px 14px;font-size:12.5px}
+  .btn.xs{min-height:32px;padding:6px 12px;font-size:12px}
+  .tab{min-height:44px;padding:11px 16px;font-size:13px}
+  .settings-tabs button{min-height:40px;padding:9px 14px;font-size:12.5px}
+
+  /* layout */
+  body{padding:10px;padding-bottom:88px}
+  .app{gap:14px}
+  .pane{padding:16px;border-radius:12px}
+  h2{font-size:17px;margin-bottom:14px}
+  h2::before{height:18px}
+  h3{font-size:14px;margin-bottom:10px}
+
+  /* header */
+  header{padding:14px 16px;gap:10px;border-radius:12px}
+  .logo{width:42px;height:42px;font-size:20px;border-radius:11px}
+  header h1{font-size:17px}
+  header p{font-size:10.5px}
   .stats{display:none}
-  .pane{padding:20px}
-  h2{font-size:18px}
-  .tabs{gap:6px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+  .cloud-user{gap:6px;margin-right:0}
+  .cloud-user span{display:none}
+
+  /* tabs */
+  .tabs{gap:6px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-bottom:14px}
   .tabs::-webkit-scrollbar{display:none}
-  .tab{padding:11px 16px;font-size:13px;flex-shrink:0}
-  .live .big{font-size:26px}
-  .meta{grid-template-columns:1fr}
-  .sum{flex-direction:column}
+  .tab{flex-shrink:0}
+
+  /* forms */
+  .grid{grid-template-columns:1fr !important;gap:12px !important;margin-bottom:14px}
+  .f label{font-size:12.5px}
+  .hrow label{width:70px;font-size:12px}
+
+  /* accessories */
+  .acc-section{padding:14px;margin:14px 0}
+  .acc-section h4{font-size:13px}
+  .acc-row{grid-template-columns:1fr 90px 42px;gap:6px}
+  .acc-row input{font-size:14px !important;min-height:42px}
+  .acc-row .del-btn{width:42px;height:42px}
+
+  /* live */
+  .live{padding:14px 18px;margin:12px 0}
+  .live .big{font-size:22px}
+  .live small{font-size:11px}
+
+  /* chips */
+  .chips{font-size:12px}
+  .chip{padding:6px 12px;font-size:11.5px}
+
+  /* cart */
+  .cart{padding:16px;border-radius:12px}
+  .cart h3{font-size:15px;margin-bottom:12px}
+  .ci{padding:11px;gap:10px}
+  .ci button{width:34px;height:34px}
+
+  /* history */
+  .hist{flex-direction:column;align-items:stretch;gap:8px;padding:12px 14px}
+  .hist .n{align-self:flex-start;font-size:13px}
+  .hist .sp{min-width:0}
+  .hist .sp b{font-size:13px}
+  .hist .badge{align-self:flex-start}
+  .hist>button{min-height:38px;font-size:12px;width:100%}
+
+  /* dashboard */
+  .dash{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+  .kpi{padding:14px 16px}
+  .kpi .val{font-size:18px}
+  .kpi .val small{font-size:11px}
+  .kpi .ic{width:36px;height:36px;font-size:16px;margin-bottom:8px;border-radius:10px}
+  .kpi .lbl{font-size:11px}
+  .dash-grid{grid-template-columns:1fr;gap:12px}
+  .card{padding:14px}
+  .card h4{font-size:14px;margin-bottom:12px}
+  .chart-bars{height:160px;gap:6px;padding:12px 4px 0}
+  .chart-bars .bar-lbl{font-size:10px}
+  .donut{width:140px;height:140px}
+  .donut .center b{font-size:20px}
+  .top-table{font-size:12px}
+  .top-table th,.top-table td{padding:8px 6px}
+  .top-table .rank{width:22px;height:22px;font-size:11px}
+  .recent-item{padding:10px;gap:8px}
+  .recent-item .no{font-size:11px}
+  .recent-item .nm{font-size:12px}
+  .recent-item .am{font-size:12px}
+
+  /* settings */
+  .settings-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:4px;padding-bottom:4px}
+  .settings-tabs::-webkit-scrollbar{display:none}
+  .settings-tabs button{flex-shrink:0}
+  .settings-info{font-size:12px;padding:12px 14px;flex-direction:column;gap:6px}
+  .settings-info::before{font-size:18px}
+
+  /* logo upload */
+  .logo-upload{flex-direction:column;align-items:stretch;text-align:center}
+  .logo-preview{margin:0 auto}
+  .logo-upload .acts{width:100%;min-width:0;align-items:stretch}
+  .logo-upload .acts .btn{align-self:stretch !important}
+  .logo-upload .acts input[type="file"]{font-size:13px}
+
+  /* price items */
+  .price-group{padding:14px}
+  .price-group h4{font-size:13px}
+  .price-item{grid-template-columns:1fr auto;gap:8px;padding:10px}
+  .price-item input[type="number"]{grid-column:1}
+  .price-item .del-btn{grid-row:1/span 2;align-self:center;width:36px;height:36px}
+
+  /* invoice preview */
+  .inv{border-radius:0}
+  .inv-top{padding:12px 14px;gap:10px}
+  .inv-top .logo{width:38px;height:38px;font-size:18px;border-radius:10px}
+  .inv-top h1{font-size:16px}
+  .inv-top p{font-size:9.5px;line-height:1.5}
+  .inv-no b{font-size:13px}
+  .inv-no small{font-size:10px}
+  .inv-body{padding:14px}
+  .meta{grid-template-columns:1fr;gap:8px;margin-bottom:14px}
+  .meta div{font-size:11px;padding:8px 12px}
+  .it th{padding:8px 6px;font-size:11px}
+  .it td{padding:8px 6px;font-size:11px}
+  .it td small{font-size:10px;margin-top:2px}
+  .sum{gap:12px;margin-top:16px;flex-direction:column}
   .sum .totals{width:100%}
-  .inv-body{padding:16px 20px}
-  .dash{grid-template-columns:1fr 1fr}
-  .kpi .val{font-size:22px}
-  .dash-grid{grid-template-columns:1fr}
-  .price-item{grid-template-columns:1fr auto}
-  .price-item input[type="number"]{grid-column:1/-1;width:100%}
-  .gear-btn{top:auto;bottom:24px;left:16px;width:48px;height:48px;font-size:20px}
-  .acc-row{grid-template-columns:1fr 100px auto}
+  .totals div{padding:9px 12px;font-size:12.5px}
+  .totals .g{padding:11px 12px;font-size:15px}
+  .terms{font-size:12px;padding:12px 14px;margin-top:16px}
+  .sigs{flex-direction:column;gap:16px;align-items:center;margin-top:26px}
+  .sigs div{width:160px;font-size:12px}
+  .stamp{font-size:16px;padding:4px 12px;top:70px;left:10px}
+  .inv-foot{font-size:11.5px;padding:10px}
+
+  /* edit banner */
+  .edit-banner{flex-wrap:wrap;padding:12px;gap:10px}
+  .edit-banner .ico{order:1}
+  .edit-banner .txt{order:2;flex:1 1 100%;font-size:12px}
+  .edit-banner .acts{order:3;flex:1 1 100%;width:100%}
+  .edit-banner .acts .btn{flex:1}
+
+  /* FAB */
+  .mobile-cart-fab.show{display:inline-flex}
 }
+
 @media(max-width:480px){
-  .grid{grid-template-columns:1fr}
+  body{padding:8px;padding-bottom:84px}
+  .pane{padding:14px}
   .dash{grid-template-columns:1fr}
-  .acc-row{grid-template-columns:1fr 90px auto;gap:6px}
-  .settings-tabs{flex-wrap:nowrap;overflow-x:auto}
-  .settings-tabs button{padding:8px 14px;font-size:12.5px;flex-shrink:0}
+  .tab{padding:10px 14px;font-size:12.5px}
+  .acc-row{grid-template-columns:1fr 74px 38px}
+  .acc-row .del-btn{width:38px;height:38px}
+  .hist>button{font-size:11px;padding:8px 10px}
+  .settings-tabs button{padding:8px 12px;font-size:12px}
+}
+
+@media(max-width:768px) and (orientation:landscape){
+  .dash{grid-template-columns:repeat(4,1fr)}
 }
 
 /* PRINT */
@@ -480,7 +572,7 @@ input[type="number"]{font-family:var(--font-num);font-weight:700}
   html,body{width:210mm;margin:0;padding:0;background:#fff}
   body::before{display:none}
   .app{display:block}
-  header,.tabs,.cart,.pane:not(#invoice),.noprint,#toast,.edit-banner,.gear-btn,.pwd-overlay{display:none!important}
+  header,.tabs,.cart,.pane:not(#invoice),.noprint,#toast,.edit-banner,.mobile-cart-fab{display:none!important}
   .pane{padding:0;box-shadow:none;display:block;border:0;background:transparent}
   #invoice>*:not(#prev){display:none!important}
   #prev{padding:8mm}
@@ -508,22 +600,6 @@ input[type="number"]{font-family:var(--font-num);font-weight:700}
 </style>
 </head>
 <body>
-
-<button class="gear-btn" id="gearBtn" title="الإعدادات (محمية)" aria-label="الإعدادات">⚙️</button>
-
-<div class="pwd-overlay" id="pwdOverlay">
-  <div class="pwd-box">
-    <div class="ico">🔒</div>
-    <h3>الإعدادات محمية</h3>
-    <p>أدخل كلمة المرور للوصول إلى الإعدادات</p>
-    <input type="password" id="pwdInput" placeholder="••••" inputmode="numeric" maxlength="12" autocomplete="off">
-    <div class="err" id="pwdErr"></div>
-    <div class="btn-row">
-      <button class="btn gray" id="pwdCancel">إلغاء</button>
-      <button class="btn" id="pwdOk">دخول</button>
-    </div>
-  </div>
-</div>
 
 <div class="app">
 
@@ -689,7 +765,6 @@ input[type="number"]{font-family:var(--font-num);font-weight:700}
 <div class="settings-tabs">
   <button class="on" data-s="company">🏢 بيانات الشركة</button>
   <button data-s="prices">💰 أسعار الخامات</button>
-  <button data-s="security">🔒 الأمان</button>
 </div>
 
 <div class="settings-pane on" id="set-company">
@@ -742,22 +817,6 @@ input[type="number"]{font-family:var(--font-num);font-weight:700}
   <button class="btn lg green" id="savePrices">💾 حفظ الأسعار</button>
   <button class="btn gray" id="resetPrices">🔄 استعادة الافتراضي</button>
 </div>
-
-<div class="settings-pane" id="set-security">
-  <div class="settings-info">كلمة المرور هذه تحمي الوصول لصفحة الإعدادات من زر الترس العائم.</div>
-  <div class="grid">
-    <div class="f"><label>كلمة المرور الحالية</label><input type="password" id="curPwd" autocomplete="off"></div>
-    <div class="f"><label>كلمة المرور الجديدة</label><input type="password" id="newPwd" autocomplete="new-password"></div>
-    <div class="f"><label>تأكيد كلمة المرور</label><input type="password" id="newPwd2" autocomplete="new-password"></div>
-    <div class="f"><label>موضع زر الترس</label>
-      <select id="gearPos">
-        <option value="top">أعلى الصفحة (يسار)</option>
-        <option value="bottom">أسفل الصفحة (يسار)</option>
-      </select>
-    </div>
-  </div>
-  <button class="btn lg" id="saveSecurity">💾 حفظ إعدادات الأمان</button>
-</div>
 </section>
 </main>
 
@@ -769,6 +828,12 @@ input[type="number"]{font-family:var(--font-num);font-weight:700}
 </aside>
 
 </div>
+
+<button class="mobile-cart-fab" id="mobileCartFab" type="button">
+  🛒 <span class="cnt" id="mcfCount">0</span>
+  <span class="tot-num" id="mcfTotal">0</span> ج.م
+</button>
+
 <div id="toast"></div>
 
 <script>
@@ -822,15 +887,11 @@ const DEFAULT_PRICES = {
   ]
 };
 
-const DEFAULT_SECURITY = { pwd:'1234', gearPos:'top' };
-
 let company = store.get('mh_company', JSON.parse(JSON.stringify(DEFAULT_COMPANY)));
 let prices = store.get('mh_prices', JSON.parse(JSON.stringify(DEFAULT_PRICES)));
-let security = store.get('mh_security', JSON.parse(JSON.stringify(DEFAULT_SECURITY)));
 let items = store.get('mh_items',[]);
 let editMode = {active:false,seq:null,original:null,originalItems:null};
 
-/* Accessories — start empty, no auto row */
 let accW = [];
 let accK = [];
 
@@ -840,46 +901,17 @@ function toast(m){
   clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2400);
 }
 
-/* PASSWORD */
-function askPassword(cb){
-  $('pwdOverlay').classList.add('on');
-  $('pwdInput').value=''; $('pwdErr').textContent='';
-  setTimeout(()=>$('pwdInput').focus(),100);
-  const close = ()=>{ $('pwdOverlay').classList.remove('on'); };
-  const ok = ()=>{ if($('pwdInput').value===security.pwd){ close(); cb(); } else { $('pwdErr').textContent='❌ كلمة المرور غير صحيحة'; $('pwdInput').value=''; $('pwdInput').focus(); } };
-  $('pwdOk').onclick=ok;
-  $('pwdCancel').onclick=close;
-  $('pwdInput').onkeydown=(e)=>{ if(e.key==='Enter') ok(); };
-}
-
-$('gearBtn').onclick=()=>askPassword(()=>{
-  show('settings');
-  document.querySelector('.app').scrollIntoView({behavior:'smooth',block:'start'});
-});
-
-function applyGearPos(){
-  const b=$('gearBtn');
-  b.classList.toggle('bottom', security.gearPos==='bottom');
-  $('gearPos').value = security.gearPos;
-}
-
 /* COMPANY */
 function applyCompany(){
   $('hName').textContent = company.name;
   $('hTag').textContent = company.tag;
   document.title = company.name + ' — نظام الفواتير الاحترافي';
   const lg = $('hLogo');
-  if(company.logoImg){
-    lg.innerHTML = `<img src="${company.logoImg}" alt="شعار">`;
-  }else{
-    lg.textContent = company.logo || 'م';
-  }
+  if(company.logoImg){ lg.innerHTML = `<img src="${company.logoImg}" alt="شعار">`; }
+  else{ lg.textContent = company.logo || 'م'; }
   const prev = $('logoPreview');
-  if(company.logoImg){
-    prev.innerHTML = `<img src="${company.logoImg}" alt="شعار">`;
-  }else{
-    prev.textContent = company.logo || 'م';
-  }
+  if(company.logoImg){ prev.innerHTML = `<img src="${company.logoImg}" alt="شعار">`; }
+  else{ prev.textContent = company.logo || 'م'; }
   $('setName').value = company.name;
   $('setLogo').value = company.logo;
   $('setPhone').value = company.phone;
@@ -1031,7 +1063,7 @@ function renderDashboard(){
     : '<div class="empty" style="padding:20px">لا توجد فواتير بعد</div>';
 }
 
-/* ACCESSORIES — manual add via button only */
+/* ACCESSORIES — manual add */
 function renderAcc(containerId, arr, section){
   const el = $(containerId);
   if(arr.length === 0){
@@ -1169,8 +1201,23 @@ function renderCart(){
     items.splice(+b.dataset.i,1);saveItems();toast('تم حذف البند');
   });
   updRem();
+
+  // Update mobile FAB
+  const fab = $('mobileCartFab');
+  if(fab){
+    if(items.length){
+      fab.classList.add('show');
+      $('mcfCount').textContent = items.length;
+      $('mcfTotal').textContent = fmt(itemsTot());
+    } else {
+      fab.classList.remove('show');
+    }
+  }
 }
 $('go').onclick=()=>show('invoice');
+$('mobileCartFab').onclick=()=>{
+  document.querySelector('.cart').scrollIntoView({behavior:'smooth', block:'start'});
+};
 
 function totals(){
   const it=itemsTot(), tr=+$('tr').value||0, ds=+$('ds').value||0;
@@ -1455,24 +1502,6 @@ $('resetPrices').onclick=()=>{
   toast('🔄 تم استعادة الأسعار الافتراضية');
 };
 
-$('saveSecurity').onclick=()=>{
-  const cur=$('curPwd').value;
-  const n1=$('newPwd').value;
-  const n2=$('newPwd2').value;
-  const pos=$('gearPos').value;
-  if(cur && cur!==security.pwd) return toast('⚠️ كلمة المرور الحالية غير صحيحة');
-  if(n1){
-    if(n1.length<3) return toast('⚠️ كلمة المرور قصيرة جداً');
-    if(n1!==n2) return toast('⚠️ كلمتا المرور غير متطابقتين');
-    security.pwd = n1;
-  }
-  security.gearPos = pos;
-  store.set('mh_security',security);
-  applyGearPos();
-  $('curPwd').value=''; $('newPwd').value=''; $('newPwd2').value='';
-  toast('💾 تم حفظ إعدادات الأمان');
-};
-
 /* TABS */
 function show(n){
   document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===n));
@@ -1504,7 +1533,6 @@ function refreshNo(){
 
 /* INIT */
 applyCompany();
-applyGearPos();
 rebuildSelects();
 renderPriceSettings();
 renderAcc('accListW', accW, 'w');
@@ -1521,10 +1549,6 @@ import { initializeApp, deleteApp } from 'https://www.gstatic.com/firebasejs/10.
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, sendPasswordResetEmail } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import { getFirestore, doc, getDoc, getDocs, setDoc, deleteDoc, collection, writeBatch, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
-/* ════════════════════════════════════════════════════════════
-   ⚙️ إعدادات Firebase (مشروع al-mubarak-house)
-   (Firebase Console ← Project settings ← Your apps ← firebaseConfig)
-   ════════════════════════════════════════════════════════════ */
 const firebaseConfig = {
   apiKey: "AIzaSyB5YQijqc5m4DFtrqzA8u90FAjUa5CKklk",
   authDomain: "al-mubarak-house.firebaseapp.com",
@@ -1534,7 +1558,6 @@ const firebaseConfig = {
   appId: "1:860108907811:web:dadb57d42eebc4134fd896",
   measurementId: "G-QY7KLM1P2S"
 };
-
 
 window.__cloudOk = true;
 document.getElementById('cloud-hide')?.remove();
@@ -1569,33 +1592,31 @@ function errMsg(e) {
     'auth/unauthorized-domain': 'هذا النطاق غير مضاف في Firebase ← Authentication ← Settings ← Authorized domains',
     'auth/operation-not-allowed': 'فعّل Email/Password من Firebase ← Authentication ← Sign-in method',
     'auth/configuration-not-found': 'فعّل خدمة Authentication في مشروع Firebase أولاً',
-    'unavailable': 'تعذّر الوصول لقاعدة البيانات — تأكد من إنشاء Firestore ومن الإنترنت',
-    'not-found': 'قاعدة بيانات Firestore غير موجودة — أنشئها من Firebase Console',
-    'permission-denied': 'ليس لديك صلاحية — تأكد من نشر ملف firestore.rules'
+    'unavailable': 'تعذّر الوصول لقاعدة البيانات',
+    'not-found': 'قاعدة بيانات Firestore غير موجودة',
+    'permission-denied': 'ليس لديك صلاحية — تأكد من نشر firestore.rules'
   };
-  if (c.startsWith('auth/api-key-not-valid')) return 'مفتاح Firebase (apiKey) غير صحيح — راجع firebaseConfig داخل index.html';
+  if (c.startsWith('auth/api-key-not-valid')) return 'مفتاح Firebase (apiKey) غير صحيح';
   return map[c] || (e && e.message) || 'حدث خطأ غير متوقع';
 }
 
-/* ---------- Styles + Login UI ---------- */
 const style = document.createElement('style');
 style.textContent = `
-#cloud-login{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#0b1220,#111c2e 60%,#1a2740);direction:rtl;font-family:var(--font,'Cairo',sans-serif)}
-.lc-box{background:#fff;border-radius:16px;padding:32px 28px;width:100%;max-width:400px;box-shadow:0 14px 40px rgba(0,0,0,.4);position:relative;overflow:hidden;text-align:center}
+#cloud-login{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;background:linear-gradient(135deg,#0b1220,#111c2e 60%,#1a2740);direction:rtl;font-family:var(--font,'Cairo',sans-serif);overflow-y:auto}
+.lc-box{background:#fff;border-radius:16px;padding:28px 22px;width:100%;max-width:400px;box-shadow:0 14px 40px rgba(0,0,0,.4);position:relative;overflow:hidden;text-align:center;margin:auto}
 .lc-box::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--teal),var(--gold))}
-.lc-ico{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal-2));display:grid;place-items:center;font-size:28px}
-.lc-box h3{font-size:20px;font-weight:800;margin-bottom:4px}
-.lc-box p{font-size:13px;color:var(--slate-500);margin-bottom:18px}
+.lc-ico{width:60px;height:60px;margin:0 auto 12px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal-2));display:grid;place-items:center;font-size:26px}
+.lc-box h3{font-size:18px;font-weight:800;margin-bottom:4px}
+.lc-box p{font-size:12.5px;color:var(--slate-500);margin-bottom:16px}
 .lc-box .f{text-align:right;margin-bottom:12px}
-.lc-box input{direction:ltr;text-align:left}
+.lc-box input{direction:ltr;text-align:left;font-size:16px !important;min-height:44px}
 .lc-err{color:var(--red);font-size:12.5px;font-weight:700;min-height:20px;margin:6px 0}
-.lc-link{background:none;border:0;color:var(--teal);font-family:inherit;font-weight:700;font-size:12.5px;cursor:pointer;margin-top:12px;display:block;width:100%}
+.lc-link{background:none;border:0;color:var(--teal);font-family:inherit;font-weight:700;font-size:12.5px;cursor:pointer;margin-top:12px;display:block;width:100%;padding:6px}
 .lc-link:hover{text-decoration:underline}
 .cloud-user{display:flex;align-items:center;gap:10px;font-size:12px;margin-right:12px}
 .cloud-user span{opacity:.8;direction:ltr;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-body.role-employee .tab[data-t="settings"],body.role-employee #gearBtn,body.role-employee [data-d]{display:none!important}
-.settings-tabs button[data-s="security"],#set-security{display:none!important}
-@media(max-width:768px){.cloud-user span{display:none}}
+body.role-employee .tab[data-t="settings"],body.role-employee [data-d]{display:none!important}
+@media(max-width:768px){.cloud-user span{display:none}.cloud-user{gap:6px;margin-right:0}}
 `;
 document.head.appendChild(style);
 
@@ -1649,7 +1670,7 @@ $('lcForgot').onclick = async () => {
 getDoc(doc(db, 'meta', 'setup')).then(s => { if (!s.exists()) $('lcSetup').style.display = 'block'; }).catch(() => {});
 
 if (/YOUR_|xxxx/.test(firebaseConfig.apiKey + firebaseConfig.projectId + firebaseConfig.appId)) {
-  setErr('⚠️ لم يتم ضبط firebaseConfig داخل index.html بعد — الصق إعدادات مشروعك فيه'); $('lcBtn').disabled = true;
+  setErr('⚠️ لم يتم ضبط firebaseConfig بعد'); $('lcBtn').disabled = true;
   busy = () => {};
 }
 $('lcForm').onsubmit = async e => {
@@ -1679,7 +1700,6 @@ $('lcForm').onsubmit = async e => {
   }
 };
 
-/* ---------- Sync (localStorage <-> Firestore) ---------- */
 Storage.prototype.setItem = function (k, v) {
   rawSet.call(this, k, v);
   if (this === localStorage && me && Object.values(K).includes(k)) {
@@ -1701,7 +1721,7 @@ async function push(k) {
         if (!x || x.seq == null) continue;
         if (known[x.seq] === undefined) {
           let ref = doc(db, 'invoices', String(x.seq));
-          while ((await getDoc(ref)).exists()) {            // تفادي تكرار رقم الفاتورة بين جهازين
+          while ((await getDoc(ref)).exists()) {
             x.seq = Math.max(0, ...Object.keys(known).map(Number), x.seq) + 1;
             x.no = String(x.no).replace(/\d+$/, String(x.seq).padStart(4, '0'));
             ref = doc(db, 'invoices', String(x.seq)); renum = true;
@@ -1714,14 +1734,14 @@ async function push(k) {
           known[x.seq] = s;
         }
       }
-      if (renum) { LS.set(k, JSON.stringify(arr)); toast('ℹ️ تم تعديل رقم الفاتورة لتفادي التكرار — راجع السجل'); }
+      if (renum) { LS.set(k, JSON.stringify(arr)); toast('ℹ️ تم تعديل رقم الفاتورة لتفادي التكرار'); }
       if (me.role === 'admin')
         for (const s of Object.keys(known)) if (!seen.has(s)) { await deleteDoc(doc(db, 'invoices', s)); delete known[s]; }
     } else if (me.role === 'admin') {
       await setDoc(doc(db, 'settings', k === K.company ? 'company' : 'prices'), { json: raw, by: me.email, updatedAt: serverTimestamp() });
     }
     failed = false;
-  } catch (e) { failed = true; toast('⚠️ تعذّرت المزامنة مع السحابة: ' + errMsg(e)); }
+  } catch (e) { failed = true; toast('⚠️ تعذّرت المزامنة: ' + errMsg(e)); }
   finally { busyPush--; }
 }
 
@@ -1751,7 +1771,7 @@ async function refresh() {
 async function start() {
   busy(true, 'جاري تحميل البيانات…');
   const r = await pull(), skip = new Set();
-  if (me.role === 'admin') {          // ترحيل البيانات المحلية القديمة للسحابة (أول مرة فقط)
+  if (me.role === 'admin') {
     if (r.empty.company && LS.get(K.company)) { await push(K.company); skip.add(K.company); }
     if (r.empty.prices && LS.get(K.prices)) { await push(K.prices); skip.add(K.prices); }
     if (r.empty.hist) { try { if (JSON.parse(LS.get(K.hist) || '[]').length) { await push(K.hist); skip.add(K.hist); } } catch (e) {} }
@@ -1761,7 +1781,6 @@ async function start() {
   ready();
 }
 
-/* ---------- After login ---------- */
 function ready() {
   if (started) return; started = true;
   ov.style.display = 'none';
@@ -1772,9 +1791,6 @@ function ready() {
   chip.innerHTML = `<span>${esc(me.email)}</span><button class="btn gray xs" type="button">🚪 خروج</button>`;
   chip.querySelector('button').onclick = logout;
   document.querySelector('header').appendChild(chip);
-  const gear = $('gearBtn');
-  if (admin) gear.onclick = () => { document.querySelector('.tab[data-t="settings"]').click(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
-  else gear.style.display = 'none';
   if (admin) { initStaff(); initReset(); }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
   setInterval(refresh, 60000);
@@ -1786,14 +1802,14 @@ async function logout() {
   location.reload();
 }
 
-/* ---------- Staff management (admin) ---------- */
+/* Staff management */
 function initStaff() {
   const tabs = document.querySelector('.settings-tabs');
   const btn = document.createElement('button'); btn.dataset.s = 'staff'; btn.textContent = '👥 الموظفين';
   tabs.appendChild(btn);
   const pane = document.createElement('div'); pane.className = 'settings-pane'; pane.id = 'set-staff';
   pane.innerHTML = `
-    <div class="settings-info">أضف حسابات الموظفين (بريد + كلمة مرور مؤقتة). الموظف يستطيع إنشاء الفواتير وتعديلها، لكن لا يرى الإعدادات ولا يحذف الفواتير. يمكنك إيقاف أي حساب في أي وقت.</div>
+    <div class="settings-info">أضف حسابات الموظفين (بريد + كلمة مرور مؤقتة). الموظف يستطيع إنشاء الفواتير وتعديلها، لكن لا يرى الإعدادات ولا يحذف الفواتير.</div>
     <div class="grid">
       <div class="f"><label>البريد الإلكتروني</label><input type="email" id="stEmail" dir="ltr" autocomplete="off"></div>
       <div class="f"><label>كلمة مرور مؤقتة (6 أحرف+)</label><input type="text" id="stPass" dir="ltr" autocomplete="off"></div>
@@ -1840,29 +1856,29 @@ async function addStaff() {
   if (!/^\S+@\S+\.\S+$/.test(email)) return toast('⚠️ بريد إلكتروني غير صحيح');
   if (pw.length < 6) return toast('⚠️ كلمة المرور 6 أحرف على الأقل');
   const b = $('stAdd'); b.disabled = true;
-  const sec = initializeApp(firebaseConfig, 'sec-' + Date.now());   // تطبيق ثانوي حتى لا يخرج المدير من حسابه
+  const sec = initializeApp(firebaseConfig, 'sec-' + Date.now());
   try {
     const cred = await createUserWithEmailAndPassword(getAuth(sec), email, pw);
     await setDoc(doc(db, 'users', cred.user.uid), { email, role, active: true, createdAt: serverTimestamp(), createdBy: me.email });
     await signOut(getAuth(sec));
     $('stEmail').value = ''; $('stPass').value = '';
-    toast('✅ تمت إضافة الحساب — سلّم البريد وكلمة المرور للموظف'); loadStaff();
+    toast('✅ تمت إضافة الحساب'); loadStaff();
   } catch (e) { toast('⚠️ ' + errMsg(e)); }
   finally { b.disabled = false; deleteApp(sec).catch(() => {}); }
 }
 
-/* ---------- Reset test data (admin) ---------- */
+/* Reset data */
 function initReset() {
   const tabs = document.querySelector('.settings-tabs');
   const btn = document.createElement('button'); btn.dataset.s = 'reset'; btn.textContent = '🧹 تصفير البيانات';
   tabs.appendChild(btn);
   const pane = document.createElement('div'); pane.className = 'settings-pane'; pane.id = 'set-reset';
   pane.innerHTML = `
-    <div class="settings-info" style="background:#fef2f2;border-color:#fecaca;color:#991b1b">⚠️ هذا الإجراء <b>نهائي ولا يمكن التراجع عنه</b>. استخدمه لحذف الفواتير التجريبية قبل بدء التشغيل الفعلي. سيتم حذف كل الفواتير من السحابة لجميع الأجهزة، وتصفير الطلب الحالي، وإعادة ترقيم الفواتير من INV-…-0001.</div>
+    <div class="settings-info" style="background:#fef2f2;border-color:#fecaca;color:#991b1b">⚠️ هذا الإجراء <b>نهائي ولا يمكن التراجع عنه</b>. سيحذف كل الفواتير من السحابة لجميع الأجهزة، ويصفّر الطلب الحالي، ويعيد الترقيم من INV-…-0001.</div>
     <div class="price-group">
       <h4><span>عدد الفواتير الحالية: <b id="rsCount">—</b></span></h4>
       <label style="display:flex;gap:10px;align-items:center;font-weight:700;font-size:13px;margin-bottom:14px;cursor:pointer">
-        <input type="checkbox" id="rsSettings" style="width:auto"> إعادة بيانات الشركة والأسعار إلى الوضع الافتراضي أيضاً
+        <input type="checkbox" id="rsSettings" style="width:auto;min-height:auto"> إعادة بيانات الشركة والأسعار إلى الوضع الافتراضي أيضاً
       </label>
       <div class="f"><label>للتأكيد اكتب كلمة: <b>تصفير</b></label><input id="rsWord" autocomplete="off" placeholder="تصفير"></div>
     </div>
@@ -1905,7 +1921,6 @@ async function doReset() {
   }
 }
 
-/* ---------- Auth state ---------- */
 onAuthStateChanged(auth, async u => {
   if (settingUp) return;
   if (!u) { me = null; showLogin(); return; }
