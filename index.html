@@ -1288,7 +1288,8 @@ $('mk').onclick=()=>{
   const t=totals(), {seq,no}=nextNo();
   const d=$('dt').value||todayStr();
   const dl=new Date(d+'T00:00:00'); dl.setDate(dl.getDate()+(+$('dd').value||0));
-  const v={seq,no,cn:n,cp:$('cp').value,ad:$('ad').value,date:d,del:fdO(dl),items:items.slice(),...t,nt:$('nt').value||company.notes};
+  const actor=window.__mhUserName||'غير محدد';
+   const v={seq,no,cn:n,cp:$('cp').value,ad:$('ad').value,date:d,del:fdO(dl),items:items.slice(),...t,nt:$('nt').value||company.notes,createdBy:actor,createdAt:new Date().toISOString()};
   const h=store.get('mh_hist',[]); h.unshift(v);
   store.set('mh_hist',h); store.set('mh_seq',seq);
   $('invc').innerHTML=invHTML(v);
@@ -1333,7 +1334,7 @@ function exitEdit(save){
     const t=totals();
     const d=$('dt').value||editMode.original.date;
     const dl=new Date(d+'T00:00:00'); dl.setDate(dl.getDate()+(+$('dd').value||0));
-    const updated={...editMode.original,cn:n,cp:$('cp').value,ad:$('ad').value,date:d,del:fdO(dl),items:items.slice(),...t,nt:$('nt').value||company.notes,updatedAt:new Date().toISOString()};
+    const updated={...editMode.original,cn:n,cp:$('cp').value,ad:$('ad').value,date:d,del:fdO(dl),items:items.slice(),...t,nt:$('nt').value||company.notes,updatedBy:window.__mhUserName||'غير محدد',updatedAt:new Date().toISOString()};
     h[idx]=updated; store.set('mh_hist',h);
     $('invc').innerHTML=invHTML(updated);
     toast('💾 تم حفظ التعديلات');
@@ -1407,7 +1408,7 @@ function renderHist(){
     ? h.map(({x,i})=>`
       <div class="hist">
         <span class="n" dir="ltr">${esc(x.no)}</span>
-        <span class="sp"><b>${esc(x.cn)}</b><br><small>${fd(x.date)}${x.updatedAt?' • تم التعديل':''}</small></span>
+        <span class="sp"><b>${esc(x.cn)}</b><br><small>${fd(x.date)} • أنشأها: ${esc(x.createdBy||'غير مسجل')}${x.updatedBy?' • آخر تعديل: '+esc(x.updatedBy):''}</small></span>
         <b style="font-family:var(--font-num)">${fmt(x.tot)} جنيه</b>
         <span class="badge ${st(x)[1]}">${st(x)[0]}</span>
         <button class="btn sm" data-o="${i}">عرض</button>
@@ -1615,7 +1616,7 @@ style.textContent = `
 .lc-link:hover{text-decoration:underline}
 .cloud-user{display:flex;align-items:center;gap:10px;font-size:12px;margin-right:12px}
 .cloud-user span{opacity:.8;direction:ltr;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-body.role-employee .tab[data-t="settings"],body.role-employee [data-d]{display:none!important}
+body.role-employee .tab[data-t="settings"],body.role-employee .tab[data-t="dashboard"],body.role-employee #settings,body.role-employee #dashboard,body.role-employee [data-d]{display:none!important}
 @media(max-width:768px){.cloud-user span{display:none}.cloud-user{gap:6px;margin-right:0}}
 `;
 document.head.appendChild(style);
@@ -1628,6 +1629,7 @@ ov.innerHTML = `
   <h3 id="lcTitle">تسجيل الدخول</h3>
   <p id="lcSub">المبارك هاوس — نظام الفواتير</p>
   <form id="lcForm" novalidate>
+    <div class="f" id="lcNameWrap" style="display:none"><label>اسم المدير</label><input type="text" id="lcName" autocomplete="name" placeholder="الاسم الذي سيظهر في الفواتير"></div>
     <div class="f"><label>البريد الإلكتروني</label><input type="email" id="lcEmail" autocomplete="username" placeholder="name@example.com"></div>
     <div class="f"><label>كلمة المرور</label><input type="password" id="lcPass" autocomplete="current-password"></div>
     <div class="f" id="lcPass2Wrap" style="display:none"><label>تأكيد كلمة المرور</label><input type="password" id="lcPass2" autocomplete="new-password"></div>
@@ -1656,6 +1658,7 @@ function setMode(m) {
   $('lcTitle').textContent = s ? 'إنشاء حساب المدير' : 'تسجيل الدخول';
   $('lcSub').textContent = s ? 'هذا الحساب سيكون المدير الوحيد القادر على إضافة الموظفين' : 'المبارك هاوس — نظام الفواتير';
   $('lcPass2Wrap').style.display = s ? '' : 'none';
+  $('lcNameWrap').style.display = s ? '' : 'none';
   $('lcSetup').textContent = s ? '← رجوع لتسجيل الدخول' : 'أول استخدام؟ إنشاء حساب المدير';
   $('lcPass').autocomplete = s ? 'new-password' : 'current-password';
   setErr(''); busy(false);
@@ -1682,14 +1685,16 @@ $('lcForm').onsubmit = async e => {
     if (mode === 'setup') {
       if (pw.length < 6) throw { code: 'auth/weak-password' };
       if (pw !== $('lcPass2').value) throw { message: 'كلمتا المرور غير متطابقتين' };
+      const displayName = $('lcName').value.trim();
+      if (!displayName) throw { message: 'اكتب اسم المدير' };
       settingUp = true;
       const cred = await createUserWithEmailAndPassword(auth, em, pw);
       const b = writeBatch(db);
-      b.set(doc(db, 'users', cred.user.uid), { email: em.toLowerCase(), role: 'admin', active: true, createdAt: serverTimestamp() });
+      b.set(doc(db, 'users', cred.user.uid), { email: em.toLowerCase(), displayName, role: 'admin', active: true, createdAt: serverTimestamp() });
       b.set(doc(db, 'meta', 'setup'), { uid: cred.user.uid, at: serverTimestamp() });
       await b.commit();
       settingUp = false;
-      me = { uid: cred.user.uid, email: em.toLowerCase(), role: 'admin' };
+      me = { uid: cred.user.uid, email: em.toLowerCase(), displayName, role: 'admin' };
       await start();
     } else {
       await signInWithEmailAndPassword(auth, em, pw);
@@ -1730,15 +1735,14 @@ async function push(k) {
         seen.add(String(x.seq));
         const s = JSON.stringify(x);
         if (known[x.seq] !== s) {
-          await setDoc(doc(db, 'invoices', String(x.seq)), { json: s, seq: +x.seq, by: me.email, updatedAt: serverTimestamp() });
+          await setDoc(doc(db, 'invoices', String(x.seq)), { json: s, seq: +x.seq, by: me.displayName || 'غير محدد', updatedAt: serverTimestamp() });
           known[x.seq] = s;
         }
       }
       if (renum) { LS.set(k, JSON.stringify(arr)); toast('ℹ️ تم تعديل رقم الفاتورة لتفادي التكرار'); }
-      if (me.role === 'admin')
-        for (const s of Object.keys(known)) if (!seen.has(s)) { await deleteDoc(doc(db, 'invoices', s)); delete known[s]; }
+      // لا نحذف مستندات السحابة عند غيابها من نسخة الجهاز المحلية.
     } else if (me.role === 'admin') {
-      await setDoc(doc(db, 'settings', k === K.company ? 'company' : 'prices'), { json: raw, by: me.email, updatedAt: serverTimestamp() });
+      await setDoc(doc(db, 'settings', k === K.company ? 'company' : 'prices'), { json: raw, by: me.displayName || 'غير محدد', updatedAt: serverTimestamp() });
     }
     failed = false;
   } catch (e) { failed = true; toast('⚠️ تعذّرت المزامنة: ' + errMsg(e)); }
@@ -1788,7 +1792,7 @@ function ready() {
   document.body.classList.add('cloud-ready', admin ? 'role-admin' : 'role-employee');
   const chip = document.createElement('div');
   chip.className = 'cloud-user';
-  chip.innerHTML = `<span>${esc(me.email)}</span><button class="btn gray xs" type="button">🚪 خروج</button>`;
+  chip.innerHTML = `<span>${esc(me.displayName||'مستخدم')}</span><button class="btn gray xs" type="button">🚪 خروج</button>`;
   chip.querySelector('button').onclick = logout;
   document.querySelector('header').appendChild(chip);
   if (admin) { initStaff(); initReset(); }
@@ -1809,13 +1813,14 @@ function initStaff() {
   tabs.appendChild(btn);
   const pane = document.createElement('div'); pane.className = 'settings-pane'; pane.id = 'set-staff';
   pane.innerHTML = `
-    <div class="settings-info">أضف حسابات الموظفين (بريد + كلمة مرور مؤقتة). الموظف يستطيع إنشاء الفواتير وتعديلها، لكن لا يرى الإعدادات ولا يحذف الفواتير.</div>
+    <div class="settings-info">أضف حسابًا جديدًا وحدد صلاحيته. المدير يستطيع إدارة الحسابات والإعدادات والداشبورد، والموظف يستطيع تنفيذ الأعمال التشغيلية فقط.</div>
     <div class="grid">
+      <div class="f"><label>اسم المستخدم</label><input type="text" id="stName" autocomplete="off"></div>
       <div class="f"><label>البريد الإلكتروني</label><input type="email" id="stEmail" dir="ltr" autocomplete="off"></div>
       <div class="f"><label>كلمة مرور مؤقتة (6 أحرف+)</label><input type="text" id="stPass" dir="ltr" autocomplete="off"></div>
       <div class="f"><label>الصلاحية</label><select id="stRole"><option value="employee">موظف</option><option value="admin">مدير</option></select></div>
     </div>
-    <button class="btn lg" id="stAdd" type="button">➕ إضافة موظف</button>
+    <button class="btn lg" id="stAdd" type="button">➕ إضافة حساب</button>
     <h3 style="margin-top:24px">الحسابات</h3><div id="stList"></div>`;
   $('settings').appendChild(pane);
   btn.onclick = () => {
@@ -1842,7 +1847,7 @@ async function loadStaff() {
     el.innerHTML = s.docs.map(d => d.data() && { id: d.id, ...d.data() }).sort((a, b) => a.email.localeCompare(b.email)).map(u => {
       const self = u.id === me.uid;
       return `<div class="hist">
-        <span class="sp"><b dir="ltr">${esc(u.email)}</b>${self ? ' (أنت)' : ''}<br><small>${u.role === 'admin' ? 'مدير' : 'موظف'}</small></span>
+        <span class="sp"><b>${esc(u.displayName||'اسم غير مسجل')}</b>${self ? ' (أنت)' : ''}<br><small dir="ltr">${esc(u.email||'')}</small><br><small>${u.role === 'admin' ? 'مدير' : 'موظف'}</small></span>
         <span class="badge ${u.active ? 'b-paid' : 'b-un'}">${u.active ? 'نشط' : 'موقوف'}</span>
         <button class="btn sm gray" data-act="reset" data-email="${esc(u.email)}" type="button">🔑 إعادة تعيين كلمة المرور</button>
         ${self ? '' : `<button class="btn sm gold" data-act="role" data-uid="${u.id}" data-role="${u.role}" type="button">تغيير الصلاحية</button>
@@ -1852,16 +1857,18 @@ async function loadStaff() {
   } catch (e) { el.innerHTML = `<div class="empty">${esc(errMsg(e))}</div>`; }
 }
 async function addStaff() {
+  const displayName = $('stName').value.trim();
   const email = $('stEmail').value.trim().toLowerCase(), pw = $('stPass').value, role = $('stRole').value;
+  if (!displayName) return toast('⚠️ أدخل اسم الموظف');
   if (!/^\S+@\S+\.\S+$/.test(email)) return toast('⚠️ بريد إلكتروني غير صحيح');
   if (pw.length < 6) return toast('⚠️ كلمة المرور 6 أحرف على الأقل');
   const b = $('stAdd'); b.disabled = true;
   const sec = initializeApp(firebaseConfig, 'sec-' + Date.now());
   try {
     const cred = await createUserWithEmailAndPassword(getAuth(sec), email, pw);
-    await setDoc(doc(db, 'users', cred.user.uid), { email, role, active: true, createdAt: serverTimestamp(), createdBy: me.email });
+    await setDoc(doc(db, 'users', cred.user.uid), { email, displayName, role, active: true, createdAt: serverTimestamp(), createdBy: me.displayName || 'غير محدد' });
     await signOut(getAuth(sec));
-    $('stEmail').value = ''; $('stPass').value = '';
+    $('stName').value = ''; $('stEmail').value = ''; $('stPass').value = '';
     toast('✅ تمت إضافة الحساب'); loadStaff();
   } catch (e) { toast('⚠️ ' + errMsg(e)); }
   finally { b.disabled = false; deleteApp(sec).catch(() => {}); }
@@ -1926,11 +1933,12 @@ onAuthStateChanged(auth, async u => {
   if (!u) { me = null; showLogin(); return; }
   try {
     const s = await getDoc(doc(db, 'users', u.uid));
-    if (!s.exists() || s.data().active !== true) {
+    if (!s.exists() || s.data().active !== true || !['admin','employee'].includes(s.data().role)) {
       pendingMsg = 'هذا الحساب غير مفعّل — تواصل مع المدير';
       await signOut(auth); return;
     }
-    me = { uid: u.uid, email: u.email, role: s.data().role === 'admin' ? 'admin' : 'employee' };
+    me = { uid: u.uid, email: u.email, displayName: s.data().displayName || u.email, role: s.data().role === 'admin' ? 'admin' : 'employee' };
+    window.__mhUserName = me.displayName;
     await start();
   } catch (e) { pendingMsg = errMsg(e); await signOut(auth).catch(() => {}); showLogin(); }
 });
