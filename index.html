@@ -598,6 +598,17 @@ input[type="number"]{font-family:var(--font-num);font-weight:700}
 }
 :focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:var(--r-xs)}
 </style>
+
+<style id="workflow-style">
+.workflow-tabs{margin-bottom:12px}.workflow-tabs .tab{border-color:#dbe3eb}
+.workflow-pane-note{padding:12px;background:#f8fafc;border:1px solid #dbe3eb;border-radius:10px;margin:10px 0}
+.wf-card{border:1px solid #dbe3eb;border-radius:12px;padding:14px;margin:10px 0;background:#fff}
+.wf-card h3{color:#102033}.wf-row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.wf-small{font-size:12px;color:#64748b}.wf-table{width:100%;border-collapse:collapse;margin:10px 0}.wf-table th,.wf-table td{border-bottom:1px solid #e2e8f0;padding:9px;text-align:right;font-size:13px}
+.wf-status{padding:4px 9px;border-radius:20px;background:#e8f3f3;color:#075b5d;font-size:12px}
+#wf-quote-preview .inv{margin-inline:0}
+@media(max-width:700px){.workflow-tabs .tab{padding:9px 12px;font-size:12px}.wf-table{font-size:11px}}
+</style>
 </head>
 <body>
 
@@ -629,7 +640,76 @@ input[type="number"]{font-family:var(--font-num);font-weight:700}
 </header>
 
 <main>
-<div class="tabs" role="tablist">
+
+<div class="tabs workflow-tabs" role="tablist" aria-label="دورة العمل الجديدة">
+  <button class="tab on" data-wf-tab="quote">🧾 عرض سعر</button>
+  <button class="tab" data-wf-tab="contracts">📂 التعاقد والمتابعة</button>
+  <button class="tab" data-wf-tab="payments">💳 الدفعات والتحصيل</button>
+  <button class="tab" data-wf-tab="handover">✅ التسليم والضمان</button>
+  <button class="tab" data-wf-tab="legacy">النظام السابق</button>
+</div>
+<section class="pane on" id="wf-quote">
+  <h2>إنشاء عرض سعر</h2>
+  <div class="grid">
+    <div class="f"><label>نوع العرض</label><select id="wf-customer-mode"><option value="anonymous">بدون بيانات عميل</option><option value="named">ببيانات العميل</option></select></div>
+    <div class="f"><label>اسم العميل</label><input id="wf-customer" placeholder="اختياري"></div>
+    <div class="f"><label>رقم الهاتف</label><input id="wf-phone" placeholder="اختياري"></div>
+    <div class="f"><label>تاريخ العرض</label><input id="wf-date" type="date"></div>
+    <div class="f"><label>صالح حتى</label><input id="wf-valid" readonly></div>
+  </div>
+  <h3>إضافة بند — اختار النوع ثم أدخل البيانات المؤثرة في السعر</h3>
+  <div class="grid">
+    <div class="f"><label>نوع المنتج</label><select id="wf-type"><option value="door">باب</option><option value="window">شباك</option><option value="kitchen">مطبخ</option></select></div>
+    <div class="f"><label>القطاع / الخامة</label><select id="wf-material"><option>PS</option><option>ألوميتال</option><option>جامبو</option><option>تانجو</option><option>أخرى</option></select></div>
+    <div class="f"><label>نوع الفتح</label><select id="wf-opening"><option value="hinged">مفصلي عادي</option><option value="banda">مفصلي بندة</option><option value="sliding">جرار</option></select></div>
+    <div class="f"><label>العرض بالمتر</label><input id="wf-width" type="number" min="0" step=".01" value="1"></div>
+    <div class="f"><label>الارتفاع بالمتر</label><input id="wf-height" type="number" min="0" step=".01" value="2"></div>
+    <div class="f"><label>الكمية</label><input id="wf-qty" type="number" min="1" step="1" value="1"></div>
+    <div class="f"><label>سعر المتر / م²</label><input id="wf-rate" type="number" min="0" value="5500"></div>
+    <div class="f"><label>نوع الزجاج وتفاصيله</label><input id="wf-glass" placeholder="عادي / دبل / عاكس / سمك..."></div>
+    <div class="f"><label>إكسسوارات / إضافات مؤثرة في السعر</label><input id="wf-extra" placeholder="الوصف والسعر الإضافي"></div>
+    <div class="f"><label>سعر الإضافات (جنيه)</label><input id="wf-extra-price" type="number" min="0" value="0"></div>
+  </div>
+  <div class="live"><div><small id="wf-calc-note">المساحة والسعر</small>قيمة البند</div><div class="big" id="wf-line-total">0 جنيه</div></div>
+  <button class="btn" id="wf-add-line" type="button">➕ إضافة البند للعرض</button>
+  <div id="wf-lines" style="margin-top:18px"></div>
+  <div class="grid" style="margin-top:16px">
+    <div class="f"><label>نقل وتركيب (جنيه)</label><input id="wf-transport" type="number" min="0" value="0"></div>
+    <div class="f"><label>خصم (جنيه)</label><input id="wf-discount" type="number" min="0" value="0"></div>
+  </div>
+  <div class="tot"><span>إجمالي عرض السعر</span><span id="wf-total">0 جنيه</span></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+    <button class="btn gold lg" id="wf-save-quote" type="button">💾 حفظ عرض السعر</button>
+    <button class="btn gray" id="wf-print-quote" type="button">🖨️ طباعة / PDF</button>
+    <button class="btn gray" id="wf-reset-quote" type="button">عرض جديد</button>
+  </div>
+  <div id="wf-quote-preview" style="margin-top:18px"></div>
+</section>
+<section class="pane" id="wf-contracts">
+  <h2>التعاقد ومتابعة التنفيذ</h2>
+  <p class="settings-info">اعتماد عرض السعر ينشئ تعاقدًا واحدًا وينقل البنود والأسعار تلقائيًا. لا يبدأ التصنيع قبل اعتماد المقاسات النهائية.</p>
+  <div id="wf-contract-list"></div>
+  <div id="wf-contract-detail" style="margin-top:18px"></div>
+</section>
+<section class="pane" id="wf-payments">
+  <h2>الدفعات والتحصيل</h2>
+  <div class="grid">
+    <div class="f"><label>التعاقد</label><select id="wf-pay-contract"></select></div>
+    <div class="f"><label>المبلغ المحصّل</label><input id="wf-pay-amount" type="number" min="0" step=".01"></div>
+    <div class="f"><label>طريقة الدفع</label><select id="wf-pay-method"><option>نقدي</option><option>تحويل بنكي</option><option>محفظة إلكترونية</option></select></div>
+    <div class="f"><label>سبب الدفعة</label><input id="wf-pay-reason" placeholder="دفعة تعاقد / دفعة تصنيع / استكمال"></div>
+  </div>
+  <button class="btn green" id="wf-record-payment" type="button">تسجيل الدفعة وإصدار إيصال</button>
+  <div id="wf-payment-list" style="margin-top:18px"></div>
+  <div id="wf-receipt" style="margin-top:18px"></div>
+</section>
+<section class="pane" id="wf-handover">
+  <h2>التسليم ومحضر الاستلام والضمان</h2>
+  <div class="grid"><div class="f"><label>التعاقد</label><select id="wf-hand-contract"></select></div></div>
+  <div id="wf-handover-detail"></div>
+</section>
+
+<div class="tabs" role="tablist" style="display:none">
   <button class="tab" data-t="dashboard">📊 الداشبورد</button>
   <button class="tab on" data-t="windows">🪟 أبواب وشبابيك</button>
   <button class="tab" data-t="kitchen">🍳 المطابخ</button>
@@ -679,7 +759,7 @@ input[type="number"]{font-family:var(--font-num);font-weight:700}
 </div>
 </section>
 
-<section id="windows" class="pane on">
+<section id="windows" class="pane">
 <h2>حساب الأبواب والشبابيك</h2>
 <div class="chips">
   <span>المقاسات الشائعة:</span>
@@ -1545,6 +1625,83 @@ calcW();
 calcK();
 renderDashboard();
 </script>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id), money=n=>(+n||0).toLocaleString('en-US',{maximumFractionDigits:2})+' جنيه';
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const plusDays=(v,n)=>{const d=new Date(v+'T12:00:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const read=()=>{try{return JSON.parse(localStorage.getItem('mh_workflow')||'{"quotes":[],"contracts":[],"receipts":[],"seq":0,"receiptSeq":0}')}catch(e){return {quotes:[],contracts:[],receipts:[],seq:0,receiptSeq:0}}};
+let db=read(), draft=[], activeQuote=null, activeContract=null;
+const save=()=>{localStorage.setItem('mh_workflow',JSON.stringify(db)); window.dispatchEvent(new CustomEvent('mh-workflow-changed'));};
+const actor=()=>window.__mhUserName||'مستخدم النظام';
+function dateLabel(v){return v?new Date(v+'T12:00:00').toLocaleDateString('ar-EG'):'—'}
+function setTab(name){document.querySelectorAll('[data-wf-tab]').forEach(b=>b.classList.toggle('on',b.dataset.wfTab===name));['quote','contracts','payments','handover'].forEach(x=>$('wf-'+x).classList.toggle('on',x===name));const cart=document.querySelector('.cart');if(cart)cart.style.display='none';const old=document.querySelector('.tabs:not(.workflow-tabs)');if(old)old.style.display='none';}
+document.querySelectorAll('[data-wf-tab]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.wfTab==='legacy'){const old=document.querySelector('.tabs:not(.workflow-tabs)');if(old){old.style.display='flex';old.scrollIntoView({behavior:'smooth'});}const cart=document.querySelector('.cart');if(cart)cart.style.display='block';['quote','contracts','payments','handover'].forEach(x=>$('wf-'+x).classList.remove('on'));return;}setTab(b.dataset.wfTab);renderAll();}));
+function lineCalc(){
+ const type=$('wf-type').value,w=+$('wf-width').value||0,h=+$('wf-height').value||0,q=Math.max(1,+$('wf-qty').value||1),rate=+$('wf-rate').value||0,extra=+$('wf-extra-price').value||0,opening=$('wf-opening').value;
+ let area=type==='kitchen'?w*h:w*h;
+ let billed=type==='window'?Math.max(1,area):area;
+ let multiplier=opening==='banda'&&type!=='kitchen'?1.5:1;
+ let billArea=billed*multiplier*q;
+ let total=billArea*rate+extra*q;
+ $('wf-calc-note').textContent=`المساحة الفعلية ${area.toFixed(2)} م² — مساحة الحساب ${billArea.toFixed(2)} م²${opening==='banda'?' (بندة × 1.5)':''}`;
+ $('wf-line-total').textContent=money(total);
+ return {type,material:$('wf-material').value,opening,w,h,q,area,billed,multiplier,billArea,rate,glass:$('wf-glass').value,extra:$('wf-extra').value,extraPrice:extra,total};
+}
+['wf-type','wf-material','wf-opening','wf-width','wf-height','wf-qty','wf-rate','wf-glass','wf-extra','wf-extra-price'].forEach(id=>$(id).addEventListener('input',lineCalc));
+function quoteTotal(){return draft.reduce((a,x)=>a+x.total,0)+(+$('wf-transport').value||0)-(+$('wf-discount').value||0)}
+function renderDraft(){
+ $('wf-lines').innerHTML=draft.length?`<table class="wf-table"><thead><tr><th>البند</th><th>المقاس / المساحة المحتسبة</th><th>السعر</th><th></th></tr></thead><tbody>${draft.map((x,i)=>`<tr><td>${x.type==='door'?'باب':x.type==='window'?'شباك':'مطبخ'} — ${safe(x.material)}<div class="wf-small">${safe(x.glass)} ${safe(x.extra)}</div></td><td>${x.w} × ${x.h} م — ${x.billArea.toFixed(2)} م²</td><td>${money(x.total)}</td><td><button class="btn red xs" data-rm-line="${i}">حذف</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">لم تتم إضافة بنود بعد.</div>';
+ $('wf-total').textContent=money(quoteTotal());
+ $('wf-lines').querySelectorAll('[data-rm-line]').forEach(b=>b.onclick=()=>{draft.splice(+b.dataset.rmLine,1);renderDraft()});
+}
+$('wf-add-line').onclick=()=>{const x=lineCalc();if(!x.w||!x.h||!x.rate)return toast('أدخل المقاسات وسعر المتر');draft.push(x);renderDraft();};
+['wf-transport','wf-discount'].forEach(id=>$(id).addEventListener('input',renderDraft));
+$('wf-date').value=today();$('wf-valid').value=dateLabel(plusDays(today(),4));
+$('wf-date').onchange=()=>{$('wf-valid').value=dateLabel(plusDays($('wf-date').value,4))};
+$('wf-customer-mode').onchange=()=>{const on=$('wf-customer-mode').value==='named';$('wf-customer').required=on;$('wf-phone').required=on};
+function quoteHtml(q){return `<div class="wf-card"><div class="wf-row"><h2>عرض سعر ${safe(q.no)}</h2><span class="wf-status">صالح حتى ${dateLabel(q.validUntil)}</span></div><p>العميل: ${safe(q.customer||'بدون بيانات عميل')} — الهاتف: ${safe(q.phone||'—')}</p><table class="wf-table"><tr><th>البند</th><th>المقاس</th><th>السعر</th></tr>${q.lines.map(x=>`<tr><td>${x.type==='door'?'باب':x.type==='window'?'شباك':'مطبخ'} — ${safe(x.material)} — ${safe(x.opening)} — زجاج ${safe(x.glass)}</td><td>${x.w}×${x.h} م × ${x.q} — مساحة الحساب ${x.billArea.toFixed(2)}م²</td><td>${money(x.total)}</td></tr>`).join('')}</table><p>نقل وتركيب: ${money(q.transport)} | خصم: ${money(q.discount)}</p><h3>الإجمالي: ${money(q.total)}</h3><p class="wf-small">أعده: ${safe(q.createdBy)} — ${dateLabel(q.date)}</p></div>`}
+$('wf-save-quote').onclick=()=>{
+ if(!draft.length)return toast('أضف بندًا واحدًا على الأقل');
+ const named=$('wf-customer-mode').value==='named',customer=$('wf-customer').value.trim();
+ if(named&&!customer)return toast('اكتب اسم العميل أو اختر عرض بدون بيانات');
+ db.seq++;const date=$('wf-date').value||today();
+ const q={id:'Q-'+Date.now(),no:'Q-'+String(db.seq).padStart(4,'0'),date,validUntil:plusDays(date,4),customer:named?customer:'',phone:named?$('wf-phone').value:'',lines:draft.slice(),transport:+$('wf-transport').value||0,discount:+$('wf-discount').value||0,total:quoteTotal(),status:'عرض سعر',createdBy:actor(),createdAt:new Date().toISOString()};
+ db.quotes.unshift(q);activeQuote=q.id;save();$('wf-quote-preview').innerHTML=quoteHtml(q);toast('تم حفظ عرض السعر '+q.no);renderAll();
+};
+$('wf-print-quote').onclick=()=>{if(!activeQuote)return toast('احفظ عرض السعر أولاً');const q=db.quotes.find(x=>x.id===activeQuote);const w=window.open('','_blank');if(!w)return toast('اسمح بفتح نافذة الطباعة');w.document.write(`<html dir="rtl"><meta charset="utf-8"><title>${q.no}</title><body style="font-family:Arial;padding:25px">${quoteHtml(q)}<script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()};
+$('wf-reset-quote').onclick=()=>{draft=[];activeQuote=null;$('wf-customer').value='';$('wf-phone').value='';$('wf-transport').value=0;$('wf-discount').value=0;$('wf-quote-preview').innerHTML='';renderDraft()};
+function renderContracts(){
+ $('wf-contract-list').innerHTML=db.quotes.map(q=>`<div class="wf-card wf-row"><div><b>${safe(q.no)} — ${safe(q.customer||'عميل بدون بيانات')}</b><div class="wf-small">${dateLabel(q.date)} — ${money(q.total)} — ${safe(q.status)}</div></div><div>${q.status==='عرض سعر'?`<button class="btn green sm" data-accept="${q.id}">موافقة وتحويل لتعاقد</button>`:''}<button class="btn sm" data-openq="${q.id}">عرض التفاصيل</button></div></div>`).join('')||'<div class="empty">لا توجد عروض أسعار.</div>';
+ $('wf-contract-list').querySelectorAll('[data-accept]').forEach(b=>b.onclick=()=>{const q=db.quotes.find(x=>x.id===b.dataset.accept);if(db.contracts.some(c=>c.quoteId===q.id))return toast('تم تحويل العرض من قبل');const c={id:'C-'+Date.now(),no:'C-'+String(db.seq).padStart(4,'0'),quoteId:q.id,customer:q.customer,phone:q.phone,lines:q.lines,total:q.total,paid:0,remaining:q.total,payments:[],stage:'تعاقد',events:[{stage:'تعاقد',date:today(),by:actor()}],approvedDims:false,finalDims:'',tasks:{'معاينة':false,'اعتماد المقاسات':false,'شراء الخامات':false,'تصنيع':false,'جاهز للتركيب':false,'تركيب':false},handover:null,warranty:null};db.contracts.unshift(c);q.status='تم التعاقد';activeContract=c.id;save();toast('تم إنشاء التعاقد ونقل البنود والأسعار');renderAll()});
+ $('wf-contract-list').querySelectorAll('[data-openq]').forEach(b=>b.onclick=()=>{$('wf-quote-preview').innerHTML=quoteHtml(db.quotes.find(x=>x.id===b.dataset.openq));setTab('quote')});
+ $('wf-contract-detail').innerHTML=db.contracts.map(c=>`<div class="wf-card"><div class="wf-row"><h3>${safe(c.no)} — ${safe(c.customer||'بدون اسم')}</h3><span class="wf-status">${safe(c.stage)}</span></div><p>الإجمالي ${money(c.total)} | المدفوع ${money(c.paid)} | المتبقي ${money(c.remaining)}</p><div class="grid"><div class="f"><label>اتجاه الفتح يمين / يسار</label><input id="direction-${c.id}" value="${safe(c.direction||'')}" placeholder="يمين / يسار / حسب الموقع"></div><div class="f"><label>اللون وكود اللون</label><input id="color-${c.id}" value="${safe(c.color||'')}" placeholder="اللون + الكود"></div><div class="f"><label>المواصفات والخامات</label><textarea id="specs-${c.id}">${safe(c.specs||'')}</textarea></div><div class="f"><label>المقاسات النهائية المعتمدة</label><textarea id="dims-${c.id}" placeholder="اكتب المقاسات بعد المعاينة">${safe(c.finalDims)}</textarea></div><div class="f"><label>تحديث المرحلة</label><select id="stage-${c.id}">${['تعاقد','معاينة','اعتماد المقاسات','شراء الخامات','تصنيع','جاهز للتركيب','تركيب','تسليم'].map(x=>`<option ${c.stage===x?'selected':''}>${x}</option>`).join('')}</select></div></div><button class="btn sm" data-save-contract="${c.id}">حفظ تحديث التعاقد</button><div class="wf-small">المراحل المطلوبة قبل التسليم:</div>${Object.entries(c.tasks).map(([k,v])=>`<label style="display:inline-flex;gap:6px;margin:8px"><input type="checkbox" data-task="${safe(k)}" data-contract="${c.id}" ${v?'checked':''}>${safe(k)}</label>`).join('')}<div class="wf-small">سجل التغييرات: ${c.events.map(e=>`${safe(e.stage)} (${dateLabel(e.date)} — ${safe(e.by)})`).join(' ← ')}</div></div>`).join('')||'<div class="empty">لا توجد تعاقدات بعد. حوّل عرض سعر بعد موافقة العميل.</div>';
+ $('wf-contract-detail').querySelectorAll('[data-save-contract]').forEach(b=>b.onclick=()=>{const c=db.contracts.find(x=>x.id===b.dataset.saveContract),stage=$('stage-'+c.id).value,dims=$('dims-'+c.id).value.trim();if(stage==='تصنيع'&&!dims)return toast('لا يبدأ التصنيع قبل تسجيل المقاسات النهائية');if(stage==='تصنيع'&&!c.tasks['اعتماد المقاسات'])return toast('اعتمد المقاسات أولاً من قائمة المراحل');c.finalDims=dims;c.direction=$('direction-'+c.id).value;c.color=$('color-'+c.id).value;c.specs=$('specs-'+c.id).value;if(stage!==c.stage){c.stage=stage;c.events.push({stage,date:today(),by:actor()})}c.approvedDims=!!dims&&!!c.tasks['اعتماد المقاسات'];save();renderAll();toast('تم حفظ تحديث التعاقد')});
+ $('wf-contract-detail').querySelectorAll('[data-task]').forEach(b=>b.onchange=()=>{const c=db.contracts.find(x=>x.id===b.dataset.contract);c.tasks[b.dataset.task]=b.checked;if(b.dataset.task==='اعتماد المقاسات'&&b.checked&&!c.finalDims){b.checked=false;c.tasks[b.dataset.task]=false;return toast('اكتب المقاسات النهائية واحفظها أولاً')}c.events.push({stage:'تحديث: '+b.dataset.task,date:today(),by:actor()});save();renderAll()});
+}
+function fillContractSelects(){['wf-pay-contract','wf-hand-contract'].forEach(id=>{$(id).innerHTML=db.contracts.map(c=>`<option value="${c.id}">${safe(c.no)} — ${safe(c.customer||'بدون اسم')}</option>`).join('')})}
+function renderPayments(){
+ fillContractSelects();const c=db.contracts.find(x=>x.id===$('wf-pay-contract').value)||db.contracts[0];
+ $('wf-payment-list').innerHTML=c?`<div class="wf-card"><b>${safe(c.no)}</b> — الإجمالي ${money(c.total)} — المدفوع ${money(c.paid)} — المتبقي ${money(c.remaining)}<table class="wf-table"><tr><th>الإيصال</th><th>التاريخ</th><th>المبلغ</th><th>الطريقة</th><th>السبب</th></tr>${c.payments.map(p=>`<tr><td>${p.no}</td><td>${dateLabel(p.date)}</td><td>${money(p.amount)}</td><td>${safe(p.method)}</td><td>${safe(p.reason)}</td></tr>`).join('')}</table></div>`:'<div class="empty">لا توجد تعاقدات للتحصيل.</div>';
+}
+$('wf-record-payment').onclick=()=>{const c=db.contracts.find(x=>x.id===$('wf-pay-contract').value),amount=+$('wf-pay-amount').value;if(!c)return toast('اختر تعاقدًا');if(!(amount>0)||amount>c.remaining)return toast('المبلغ غير صحيح أو أكبر من المتبقي');db.receiptSeq++;const p={no:'RC-'+String(db.receiptSeq).padStart(5,'0'),date:today(),amount,method:$('wf-pay-method').value,reason:$('wf-pay-reason').value||'دفعة من قيمة التعاقد',by:actor()};c.payments.push(p);c.paid+=amount;c.remaining=Math.max(0,c.total-c.paid);c.events.push({stage:'تحصيل '+money(amount),date:today(),by:actor()});save();$('wf-receipt').innerHTML=`<div class="wf-card" style="width:100%;max-width:440px;border:2px solid #18283c"><h2>إيصال قبض — المبارك هاوس</h2><h3>${p.no}</h3><p>استلمنا من: ${safe(c.customer||'العميل')}</p><p>مبلغ وقدره: <b>${money(amount)}</b></p><p>وذلك عن: ${safe(p.reason)}</p><p>طريقة الدفع: ${safe(p.method)} — التاريخ: ${dateLabel(p.date)}</p><p>التعاقد: ${safe(c.no)}</p><div class="wf-row" style="margin-top:30px"><span>توقيع العميل __________</span><span>توقيع الشركة __________</span></div><button class="btn sm" onclick="window.print()">طباعة الإيصال</button></div>`;renderAll();toast('تم تسجيل الدفعة وإصدار '+p.no)};
+function renderHandover(){
+ fillContractSelects();const c=db.contracts.find(x=>x.id===$('wf-hand-contract').value)||db.contracts[0];if(!c){$('wf-handover-detail').innerHTML='<div class="empty">لا توجد تعاقدات.</div>';return}
+ const complete=Object.values(c.tasks).every(Boolean);
+ $('wf-handover-detail').innerHTML=`<div class="wf-card"><h3>${safe(c.no)} — ${safe(c.customer||'العميل')}</h3><p>حالة التنفيذ: ${safe(c.stage)} | اكتمال الأعمال: ${complete?'مكتمل':'غير مكتمل'} | السداد: ${money(c.paid)} من ${money(c.total)}</p><div class="grid"><div class="f"><label>ملاحظات الاستلام / الأعمال المتبقية</label><textarea id="wf-h-notes">${safe(c.handover?.notes||'')}</textarea></div><div class="f"><label>مدة الضمان (بالشهور)</label><input id="wf-w-months" type="number" min="0" value="${c.warranty?.months||12}"></div><div class="f"><label>نطاق الضمان والاستثناءات</label><textarea id="wf-w-scope">${safe(c.warranty?.scope||'')}</textarea></div></div><button class="btn green" id="wf-final-handover" ${complete?'':'disabled'}>إصدار محضر الاستلام النهائي</button><button class="btn gold" id="wf-issue-warranty" ${c.remaining<=0&&c.handover?'':'disabled'}>إصدار شهادة الضمان</button>${c.handover?`<p class="wf-status">تم إصدار محضر الاستلام بتاريخ ${dateLabel(c.handover.date)}</p>`:'<p class="wf-small">لن يصدر محضر نهائي قبل إكمال جميع مراحل التنفيذ.</p>'}${c.warranty?`<p>الضمان من ${dateLabel(c.warranty.start)} إلى ${dateLabel(c.warranty.end)} — ${c.warranty.months} شهر</p>`:''}</div>`;
+ $('wf-final-handover').onclick=()=>{if(!Object.values(c.tasks).every(Boolean))return toast('لا يمكن إصدار محضر قبل اكتمال الأعمال');c.handover={date:today(),notes:$('wf-h-notes').value,by:actor()};c.stage='تسليم';c.events.push({stage:'تسليم نهائي',date:today(),by:actor()});save();renderAll();toast('تم إصدار محضر الاستلام')};
+ $('wf-issue-warranty').onclick=()=>{if(c.remaining>0||!c.handover)return toast('الضمان يصدر بعد اكتمال السداد والتسليم');const months=Math.max(0,+$('wf-w-months').value||0);c.warranty={months,start:today(),end:plusDays(today(),Math.round(months*30.4375)),scope:$('wf-w-scope').value,by:actor()};save();renderAll();toast('تم إصدار شهادة الضمان')};
+}
+$('wf-pay-contract').onchange=renderPayments;$('wf-hand-contract').onchange=renderHandover;
+function renderAll(){renderContracts();renderPayments();renderHandover();renderDraft()}
+window.addEventListener('storage',e=>{if(e.key==='mh_workflow'){db=read();renderAll()}});
+window.mhWorkflowRefresh=()=>{db=read();renderAll()};
+renderAll();lineCalc();
+})();
+</script>
+
 <script type="module">
 import { initializeApp, deleteApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, sendPasswordResetEmail } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
@@ -1564,8 +1721,8 @@ window.__cloudOk = true;
 document.getElementById('cloud-hide')?.remove();
 
 const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
-const K = { company: 'mh_company', prices: 'mh_prices', hist: 'mh_hist' };
-const LOCAL_KEYS = ['mh_company', 'mh_prices', 'mh_hist', 'mh_items', 'mh_seq'];
+const K = { company: 'mh_company', prices: 'mh_prices', hist: 'mh_hist', workflow: 'mh_workflow' };
+const LOCAL_KEYS = ['mh_company', 'mh_prices', 'mh_hist', 'mh_items', 'mh_seq', 'mh_workflow'];
 const rawSet = Storage.prototype.setItem;
 const LS = { get: k => localStorage.getItem(k), set: (k, v) => rawSet.call(localStorage, k, v) };
 let me = null, known = {}, settingUp = false, started = false;
@@ -1741,6 +1898,8 @@ async function push(k) {
       }
       if (renum) { LS.set(k, JSON.stringify(arr)); toast('ℹ️ تم تعديل رقم الفاتورة لتفادي التكرار'); }
       // لا نحذف مستندات السحابة عند غيابها من نسخة الجهاز المحلية.
+    } else if (k === K.workflow) {
+      await setDoc(doc(db, 'workflows', 'main'), { json: raw, by: me.displayName || 'غير محدد', updatedAt: serverTimestamp() });
     } else if (me.role === 'admin') {
       await setDoc(doc(db, 'settings', k === K.company ? 'company' : 'prices'), { json: raw, by: me.displayName || 'غير محدد', updatedAt: serverTimestamp() });
     }
@@ -1750,13 +1909,14 @@ async function push(k) {
 }
 
 async function pull() {
-  const [c, p, inv] = await Promise.all([getDoc(doc(db, 'settings', 'company')), getDoc(doc(db, 'settings', 'prices')), getDocs(collection(db, 'invoices'))]);
+  const [c, p, wf, inv] = await Promise.all([getDoc(doc(db, 'settings', 'company')), getDoc(doc(db, 'settings', 'prices')), getDoc(doc(db, 'workflows', 'main')), getDocs(collection(db, 'invoices'))]);
   const out = {}, list = []; known = {};
   if (c.exists()) out[K.company] = c.data().json;
   if (p.exists()) out[K.prices] = p.data().json;
+  if (wf.exists()) out[K.workflow] = wf.data().json;
   inv.forEach(d => { const j = d.data().json; known[d.data().seq] = j; list.push(JSON.parse(j)); });
   list.sort((a, b) => b.seq - a.seq);
-  return { out, list, empty: { company: !c.exists(), prices: !p.exists(), hist: inv.empty } };
+  return { out, list, empty: { company: !c.exists(), prices: !p.exists(), workflow: !wf.exists(), hist: inv.empty } };
 }
 function applyData(r, skip = new Set()) {
   let ch = false;
@@ -1778,6 +1938,7 @@ async function start() {
   if (me.role === 'admin') {
     if (r.empty.company && LS.get(K.company)) { await push(K.company); skip.add(K.company); }
     if (r.empty.prices && LS.get(K.prices)) { await push(K.prices); skip.add(K.prices); }
+    if (r.empty.workflow && LS.get(K.workflow)) { await push(K.workflow); skip.add(K.workflow); }
     if (r.empty.hist) { try { if (JSON.parse(LS.get(K.hist) || '[]').length) { await push(K.hist); skip.add(K.hist); } } catch (e) {} }
   }
   if (applyData(r, skip) && !sessionStorage.getItem('mh_rl')) { sessionStorage.setItem('mh_rl', '1'); location.reload(); return; }
